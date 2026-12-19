@@ -1,0 +1,23 @@
+{
+  "sections": {
+    "studio": {
+      "type": "baller-belt-studio",
+      "blocks": {
+        "navy": { "type": "leather", "settings": { "name": "Navy Blue", "hex": "#152039", "render": "shopify://shop_images/bbc-navy.webp" } },
+        "royal": { "type": "leather", "settings": { "name": "Royal Blue", "hex": "#1B45C6", "render": "shopify://shop_images/bbc-royal.webp" } },
+        "carolina": { "type": "leather", "settings": { "name": "Carolina Blue", "hex": "#8FC4E6", "render": "shopify://shop_images/bbc-carolina.webp", "light_leather": true } },
+        "red": { "type": "leather", "settings": { "name": "Red", "hex": "#C6161C", "render": "shopify://shop_images/bbc-red.webp" } },
+        "black": { "type": "leather", "settings": { "name": "Black", "hex": "#161719", "render": "shopify://shop_images/bbc-black.webp" } },
+        "white": { "type": "leather", "settings": { "name": "White", "hex": "#ECECEA", "render": "shopify://shop_images/bbc-white.webp", "light_leather": true } }
+      },
+      "block_order": ["navy", "royal", "carolina", "red", "black", "white"],
+      "settings": {
+        "start_mode": "build",
+        "gold_reference": "shopify://shop_images/bbc-gold.webp",
+        "team_source": "shopify://shop_images/bbc-carolina.webp",
+        "unit_cents": 500
+      }
+    }
+  },
+  "order": ["studio"]
+}

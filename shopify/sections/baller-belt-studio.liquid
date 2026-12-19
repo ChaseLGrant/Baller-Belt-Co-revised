@@ -1,0 +1,330 @@
+{%- comment -%}
+  Baller Belt Co. — Belt Studio section (Online Store 2.0).
+  PROPOSED FILE — not yet integrated with the live theme. Preview on an UNPUBLISHED theme only.
+  Requires: assets/baller-belt-studio.js, assets/baller-belt-studio.css, assets/bbc-orbit.js (Three.js, MIT), assets/bbc-shopify-cart.js
+  Product model (VERIFY with merchant): options "Size" and "Embroidery" (values 0–6). Each variant price = base belt price + $5 × spots.
+  The section adds to cart by choosing the variant for (size, spot count) and sending readable line item properties.
+{%- endcomment -%}
+{%- liquid
+  assign bbc_first_image = nil
+  assign bbc_first_name = ''
+  for block in section.blocks
+    if block.type == 'leather' and block.settings.render
+      assign bbc_first_image = block.settings.render
+      assign bbc_first_name = block.settings.name
+      break
+    endif
+  endfor
+  assign bbc_sizes = ''
+  assign size_option = product.options_with_values | where: 'name', 'Size' | first
+  if size_option
+    assign bbc_sizes = size_option.values
+  else
+    assign bbc_sizes = section.settings.fallback_sizes | split: ','
+  endif
+  assign bbc_base_price = ''
+  for v in product.variants
+    if v.option2 == '0' or v.title contains '/ 0'
+      assign bbc_base_price = v.price
+      assign bbc_base_price_money = v.price | money
+      break
+    endif
+  endfor
+-%}
+{{ 'baller-belt-studio.css' | asset_url | stylesheet_tag }}
+<script src="{{ 'baller-belt-studio.js' | asset_url }}" defer></script>
+<script src="{{ 'bbc-shopify-cart.js' | asset_url }}" defer></script>
+<script type="application/json" id="bbc-variants-{{ section.id }}">
+  {
+    "productId": {{ product.id | json }},
+    "currency": {{ cart.currency.iso_code | json }},
+    "artworkEndpoint": {{ section.settings.artwork_endpoint | json }},
+    "variants": [
+      {%- for v in product.variants -%}
+      {"id": {{ v.id }}, "size": {{ v.option1 | json }}, "spots": {{ v.option2 | json }}, "price": {{ v.price }}, "available": {{ v.available }}}{% unless forloop.last %},{% endunless %}
+      {%- endfor -%}
+    ],
+    "threadCodes": {{ section.settings.thread_codes | json }},
+    "leatherCodes": {{ section.settings.leather_codes | json }}
+  }
+</script>
+<div class="bbs-section color-{{ section.settings.color_scheme }}">
+<baller-belt-studio id="bbs-{{ section.id }}" data-mode="{{ section.settings.start_mode }}" data-view="full" data-finish="silver" data-unit-cents="{{ section.settings.unit_cents }}" data-base-price-cents="{{ bbc_base_price }}" data-persist="bbc-draft-{{ product.id }}" data-orbit-src="{{ 'bbc-orbit.js' | asset_url }}" data-product-id="{{ product.id }}" data-section-id="{{ section.id }}" role="region" aria-label="Baller Belt Co. Belt Studio">
+  <div class="bbs-visual">
+    <div class="bbs-stage">
+      <div class="bbs-plane">
+        {%- if bbc_first_image -%}
+        {{ bbc_first_image | image_url: width: 1536 | image_tag: class: 'bbs-render', width: 1536, height: 1024, widths: '768, 1152, 1536', sizes: '(min-width: 951px) 62vw, 100vw', fetchpriority: 'high', alt: bbc_first_name | append: ' leather baseball belt with silver-tone buckle and one leather keeper' }}
+        {%- else -%}
+        <div class="bbs-render bbs-render-missing" role="img" aria-label="Render missing — add leather renders in the section settings"></div>
+        {%- endif -%}
+        <svg class="bbs-stitch" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <clipPath id="bbs-{{ section.id }}-hardware">
+              <path d="M530 483 Q537 440 493 440 L286 440 Q243 440 232 486 Q207 588 231 713 Q240 759 288 760 L492 760 Q528 759 531 729 L289 716 Q271 715 265 687 Q247 586 265 509 Q269 484 288 482 L530 483Z"/>
+              <path d="M242 599 L254 613 L303 610 Q320 599 304 590 L264 586 Q246 580 242 599 Z"/>
+            </clipPath>
+            <pattern class="bbs-pat-tip" id="bbs-{{ section.id }}-thread" width="3.3" height="3.3" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+              <rect width="3.3" height="3.3" fill="currentColor"/>
+              <path d="M0 0 V3.3" stroke="#000" opacity=".32" stroke-width="1.4"/>
+              <path d="M1 0 V3.3" stroke="#fff" opacity=".32" stroke-width=".8"/>
+            </pattern>
+            <pattern class="bbs-pat-inside" id="bbs-{{ section.id }}-inside" width="3.3" height="3.3" patternUnits="userSpaceOnUse" patternTransform="rotate(28)">
+              <rect width="3.3" height="3.3" fill="currentColor"/>
+              <path d="M0 0 V3.3" stroke="#000" opacity=".32" stroke-width="1.4"/>
+              <path d="M1 0 V3.3" stroke="#fff" opacity=".32" stroke-width=".8"/>
+            </pattern>
+            <path id="bbs-{{ section.id }}-arc" d="M536 365 Q880 334 1224 354"/>
+          </defs>
+          {%- if section.settings.gold_reference -%}<image class="bbs-gold" width="1536" height="1024" clip-path="url(#bbs-{{ section.id }}-hardware)" data-src="{{ section.settings.gold_reference | image_url: width: 1536 }}"/>{%- endif -%}
+          <g class="bbs-number" transform="translate(1228,634) rotate(2) scale(1.54)" fill="url(#bbs-{{ section.id }}-thread)" stroke="currentColor" stroke-width="1.2" fill-rule="evenodd"></g>
+          <text class="bbs-message" fill="url(#bbs-{{ section.id }}-inside)" stroke="currentColor" stroke-width=".65" text-anchor="middle"><textPath startOffset="50%" href="#bbs-{{ section.id }}-arc"></textPath></text>
+        </svg>
+        <canvas class="bbs-artwork" aria-hidden="true" width="1536" height="1024" hidden></canvas>
+      </div>
+      <div class="bbs-orbit" hidden>
+        <canvas class="bbs-3d" tabindex="0" aria-label="360 degree belt. Drag or use the arrow keys to rotate. Plus and minus zoom. Home resets the view."></canvas>
+        <span class="bbs-view-label">Full belt</span>
+        <span class="bbs-drag">Drag to rotate · <b data-sum>+$0</b></span>
+        <div class="bbs-spin" role="group" aria-label="Rotate and zoom">
+          <button type="button" data-turn="prev" aria-label="Rotate left">↶</button>
+          <button type="button" data-turn="out" aria-label="Zoom out">−</button>
+          <button type="button" data-turn="home" aria-label="Fit whole belt">Fit</button>
+          <button type="button" data-turn="in" aria-label="Zoom in">+</button>
+          <button type="button" data-turn="next" aria-label="Rotate right">↷</button>
+        </div>
+      </div>
+      <div class="bbs-flat" hidden><canvas width="1536" height="1024" aria-label="Front, back and lining placement guide"></canvas></div>
+      <span class="bbs-loading" role="status" hidden>Loading finish…</span>
+    </div>
+    <div class="bbs-views" role="group" aria-label="Product view">
+      <button type="button" data-angle="full" aria-pressed="true">Studio</button>
+      <button type="button" data-angle="all" aria-pressed="false">360°</button>
+      <button type="button" data-angle="buckle" aria-pressed="false">Buckle</button>
+      <button type="button" data-angle="rear" aria-pressed="false">Back</button>
+      <button type="button" data-angle="inside" aria-pressed="false">Inside</button>
+    </div>
+    <p class="bbs-alt" hidden>3D is unavailable on this device. Showing the labeled placement guide.</p>
+  </div>
+
+  <div class="bbs-panel">
+    <div class="bbs-hero">
+      <p class="bbs-category">Custom leather baseball belts</p>
+      <h1>Your number on the outside. Your story on the inside.</h1>
+    </div>
+
+    <nav class="bbs-steps" aria-label="Belt Studio steps">
+      <button type="button" data-step="1"><b>01</b> Leather</button>
+      <button type="button" data-step="2"><b>02</b> Personalize</button>
+      <button type="button" data-step="3"><b>03</b> Fit</button>
+      <button type="button" data-step="4"><b>04</b> Review</button>
+    </nav>
+    <div class="bbs-heading">
+      <h2 class="bbs-step-title" tabindex="-1">01 / Leather</h2>
+      <button type="button" class="bbs-reset">Reset</button>
+    </div>
+
+    <!-- 01 / LEATHER -->
+    <section class="bbs-step" data-step="1" aria-label="Leather">
+      <div class="bbs-group">
+        <div class="bbs-label">Leather <span data-leather aria-live="polite">Navy Blue</span></div>
+        <div class="bbs-palette" data-teams="{{ section.settings.team_palette | escape }}" data-source="{% if section.settings.team_source %}{{ section.settings.team_source | image_url: width: 1536 }}{% endif %}" role="group" aria-label="Leather color">
+          {%- for block in section.blocks -%}{%- if block.type == 'leather' -%}
+          <button type="button" class="bbs-swatch" style="--dye:{{ block.settings.hex }}" data-key="{{ block.settings.name | handleize }}"{% if block.settings.render %} data-src="{{ block.settings.render | image_url: width: 1536 }}"{% endif %} data-dark="{{ block.settings.light_leather }}" aria-label="{{ block.settings.name | escape }}" title="{{ block.settings.name | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}></button>
+          {%- endif -%}{%- endfor -%}
+        </div>
+        <button type="button" class="bbs-more-colors" aria-expanded="false">+18 team colors</button>
+      </div>
+      <div class="bbs-group bbs-metal-group">
+        <div class="bbs-label">Buckle finish <span class="bbs-muted">Appearance only</span></div>
+        <div class="bbs-metals" role="group" aria-label="Buckle finish">
+          <button type="button" data-metal="silver" aria-pressed="true"><i></i>Silver-tone</button>
+          {%- if section.settings.gold_reference -%}<button type="button" data-metal="gold" aria-pressed="false"><i></i>Gold-tone</button>{%- endif -%}
+        </div>
+      </div>
+      <div class="bbs-group bbs-details">
+        <div class="bbs-label">Built the same on every belt <span class="bbs-flag">Concept · confirm with maker</span></div>
+        <ul>
+          <li>Fully rounded, stitched tip</li>
+          <li>One stitched leather keeper</li>
+          <li>Tonal perimeter stitching</li>
+          <li>Hinged clamp buckle with a single prong</li>
+        </ul>
+      </div>
+    </section>
+
+    <div class="bbs-hero-number">
+      <label>Your number <span class="bbs-muted">optional · +$5</span>
+        <input data-proxy="tip" type="text" inputmode="numeric" maxlength="2" placeholder="07" autocomplete="off" aria-label="Your number, one or two digits, optional">
+      </label>
+      <div class="bbs-hero-sum"><span>Embroidery</span><b data-sum>+$0</b></div>
+    </div>
+
+    <!-- 02 / PERSONALIZE -->
+    <section class="bbs-step" data-step="2" aria-label="Personalize" hidden>
+      <div class="bbs-group bbs-logo-box">
+        <div class="bbs-logo-top">
+          <div><div class="bbs-label">Team logo</div><span class="bbs-logo-types">PNG or JPEG · optional</span></div>
+          <label class="bbs-logo-choose">
+            <svg viewBox="0 0 20 20" width="17" height="17" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 13V2M5.5 6.5 10 2l4.5 4.5M3 12v4a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 17 16v-4"/></svg>
+            <span>Upload logo</span>
+            <input type="file" accept="image/png,image/jpeg,.png,.jpg,.jpeg" class="bbs-upload" aria-describedby="bbs-{{ section.id }}-logo-info">
+          </label>
+        </div>
+        <p class="bbs-logo-info" id="bbs-{{ section.id }}-logo-info">A transparent PNG works best. JPEG backgrounds stay visible. Your file stays on this device in this preview.</p>
+        <p class="bbs-logo-error" role="alert" hidden></p>
+        <div class="bbs-logo-loaded" hidden>
+          <div class="bbs-logo-file">
+            <canvas class="bbs-logo-thumb" width="128" height="128" aria-label="Team logo preview"></canvas>
+            <div><b class="bbs-logo-name"></b><span>Local preview only · needs embroidery approval</span></div>
+            <button type="button" class="bbs-logo-remove" aria-label="Remove team logo from all spots">Remove</button>
+          </div>
+          <div class="bbs-label bbs-logo-head">Logo placement <span>+$5 per spot</span></div>
+          <p class="bbs-logo-hint">Select spots for the logo. Deselect to restore your text.</p>
+          <div class="bbs-logo-zones" role="group" aria-label="Team logo placement"></div>
+          <p class="bbs-logo-status" role="status"></p>
+        </div>
+      </div>
+      <div class="bbs-group bbs-threads">
+        <button type="button" class="bbs-thread-toggle" aria-controls="bbs-{{ section.id }}-choices" aria-expanded="false">
+          <span>Embroidery thread</span>
+          <span class="bbs-summary"><i class="bbs-dot"></i><span data-thread-label>Auto · Ivory</span><i class="bbs-chevron"></i></span>
+        </button>
+        <div id="bbs-{{ section.id }}-choices" class="bbs-choices" hidden>
+          <div class="bbs-thread-tools">
+            <select aria-label="Apply thread color to" class="bbs-scope">
+              <option value="all">All spots</option>
+              <option value="tip">Belt tip</option>
+              <option value="opposite">Opposite front</option>
+              <option value="backLeft">Back left hip</option>
+              <option value="back">Center back</option>
+              <option value="backRight">Back right hip</option>
+              <option value="inside">Inside text</option>
+            </select>
+            <button type="button" class="bbs-auto" aria-pressed="true">Auto</button>
+            <span class="bbs-sample" aria-label="Thread preview">07</span>
+          </div>
+          <div class="bbs-thread-palette" data-inks="{{ section.settings.thread_palette | escape }}" role="group" aria-label="Embroidery thread color"></div>
+          <p class="bbs-thread-help"></p>
+          <p class="bbs-thread-note">Thread colors apply to lettering only. Logos keep their artwork colors. Edge stitching stays tonal. No color fee.</p>
+        </div>
+        <p class="bbs-contrast" role="status" hidden></p>
+      </div>
+      <div class="bbs-group bbs-locations">
+        <div class="bbs-label">Embroidery <span>+$5 per spot</span></div>
+        <div class="bbs-fields">
+          <label>Belt tip<input data-spot="tip" type="text" class="bbs-num" inputmode="numeric" placeholder="07" aria-label="Belt tip number, one or two digits"></label>
+          <label>Opposite front<input data-spot="opposite" type="text" placeholder="CG" aria-label="Opposite front, up to 6 characters"></label>
+          <label>Back left hip<input data-spot="backLeft" type="text" placeholder="24" aria-label="Back left hip, up to 6 characters"></label>
+          <label>Back right hip<input data-spot="backRight" type="text" placeholder="CA" aria-label="Back right hip, up to 6 characters"></label>
+          <label class="bbs-wide">Center back<input data-spot="back" type="text" placeholder="GRANT" aria-label="Center back, up to 12 characters"></label>
+          <label class="bbs-wide bbs-inside-field"><span>Inside text <em>What do you play for?</em></span><input data-spot="inside" type="text" class="bbs-msg" placeholder="FOR DAD" aria-label="Inside text, up to 14 characters. What do you play for?"></label>
+        </div>
+        <p class="bbs-field-hint" role="status" hidden></p>
+        <p class="bbs-small">Examples are placeholders. Left and right are as worn. Character limits are preview limits until confirmed with the maker.</p>
+      </div>
+    </section>
+
+    <!-- 03 / FIT -->
+    <section class="bbs-step" data-step="3" aria-label="Fit" hidden>
+      <div class="bbs-group">
+        <div class="bbs-label">Belt size <span data-size-label>Not selected</span></div>
+        <div class="bbs-sizes" data-sizes="{{ bbc_sizes | join: '|' | escape }}" role="group" aria-label="Belt size"></div>
+        <p class="bbs-size-error" role="alert" hidden></p>
+      </div>
+      <div class="bbs-group bbs-measure">
+        <svg viewBox="0 0 320 150" role="img" aria-labelledby="bbs-measure-title">
+          <title id="bbs-measure-title">Measure around the waist over game pants, through the belt loops.</title>
+          <ellipse cx="160" cy="78" rx="128" ry="38" fill="none" stroke="#b98a5a" stroke-width="10"/>
+          <ellipse cx="160" cy="78" rx="128" ry="38" fill="none" stroke="#151515" stroke-width="1.5" stroke-dasharray="6 5"/>
+          <path d="M32 78 h-18 M288 78 h18" stroke="#151515" stroke-width="1.5"/>
+          <text x="160" y="140" text-anchor="middle" font-size="13" font-family="system-ui,sans-serif" fill="#151515">Around the waist, over game pants</text>
+          <text x="160" y="22" text-anchor="middle" font-size="12" font-family="system-ui,sans-serif" fill="#6e1f1f">soft tape · through the belt loops</text>
+        </svg>
+        <p class="bbs-small">{{ section.settings.size_method }}</p>
+        <p class="bbs-small"><b>Buying as a gift?</b> Measure a belt they already wear in their game pants, or the waist size of those pants, and check it against the size guide. <a href="{{ section.settings.size_guide_url | default: '/pages/size-guide' }}">Open the size guide</a>.</p>
+      </div>
+    </section>
+
+    <!-- 04 / REVIEW -->
+    <section class="bbs-step bbs-proof" data-step="4" aria-label="Review" hidden>
+      <div class="bbs-label" tabindex="-1">Your proof</div>
+      <canvas class="bbs-proof-plan" width="1536" height="1024" role="img" aria-label="Placement guide: front, back and inside lining"></canvas>
+      <dl></dl>
+      <div class="bbs-charges" aria-label="Itemized charges"></div>
+      <p class="bbs-small"><b>Estimated ship window:</b> <span>{{ product.metafields.bbc.ship_window | default: section.settings.ship_window | default: "Confirmed at checkout" }}</span></p>
+      <details class="bbs-policy"><summary>Custom-order policy</summary><p>{{ section.settings.policy }}</p></details>
+      <label class="bbs-confirm-label"><input type="checkbox" class="bbs-confirm"> I checked the size and the exact spelling and capitalization of every mark.</label>
+      <button class="bbs-action bbs-add" type="button" disabled>Add My Belt to Cart <span aria-hidden="true">→</span></button>
+      <p class="bbs-added" role="status" hidden></p>
+      <div class="bbs-proof-tools">
+        <label class="bbs-consent" hidden><input type="checkbox" class="bbs-private"> Include inside text or logo in the image</label>
+        <button class="bbs-png" type="button">Download design image (.png)</button>
+        <button class="bbs-save" type="button">Download private details, incl. inside message (.txt)</button>
+        
+        <a class="bbs-teamlink" href="{{ section.settings.team_url | default: '/products/custom-team-belts' }}">Turn this into a team order →</a>
+      </div>
+    </section>
+
+    <div class="bbs-hero-cta">
+      <button type="button" class="bbs-action bbs-start">Build My Belt <span aria-hidden="true">→</span></button>
+      <a href="{{ section.settings.team_url | default: '/products/custom-team-belts' }}" class="bbs-team-link">Outfit My Team</a>
+      <p class="bbs-start-meta">{% if bbc_base_price != blank %}From {{ bbc_base_price_money }}{% endif %}{% if section.settings.ship_window != blank %} · {{ section.settings.ship_window }}{% endif %}</p>
+    </div>
+
+    <div class="bbs-bar">
+      <button type="button" class="bbs-back">← Back</button>
+      <div class="bbs-bar-sum"><span class="bbs-count">0 of 6 spots</span><strong class="bbs-total">+$0</strong></div>
+      <button type="button" class="bbs-action bbs-next">Next <span aria-hidden="true">→</span></button>
+    </div>
+
+    <div class="bbs-toast" role="status" hidden>Design reset. <button type="button" class="bbs-undo">Undo</button></div>
+    <p class="bbs-error" role="alert" hidden></p>
+    <noscript>Enable JavaScript to try the colors and lettering.</noscript>
+  </div>
+</baller-belt-studio>
+</div>
+
+{% schema %}
+{
+  "name": "Baller Belt Studio",
+  "tag": "section",
+  "class": "section-baller-belt-studio",
+  "settings": [
+    { "type": "select", "id": "start_mode", "label": "Start in", "default": "hero", "options": [ { "value": "hero", "label": "Hero (first step)" }, { "value": "build", "label": "Full studio" } ] },
+    { "type": "header", "content": "Renders" },
+    { "type": "image_picker", "id": "gold_reference", "label": "Gold-tone hardware reference (bbc-gold)", "info": "Gold-on-navy reference in the SAME pose. Only the frame and prong are clipped. Leave empty to hide Gold-tone." },
+    { "type": "image_picker", "id": "team_source", "label": "Team color source (bbc-carolina)", "info": "The 18 team leathers are generated from this material master." },
+    { "type": "textarea", "id": "team_palette", "label": "Team leather palette (Name|#HEX per line)", "default": "Aqua|#25C7CD\nTeal|#008385\nForest Green|#154734\nKelly Green|#009739\nNeon Green|#9BFA20\nPurple|#582C83\nPink|#F77EB7\nMaroon|#590F2B\nCardinal Red|#981C32\nBurnt Orange|#BF5700\nTennessee Orange|#FF8200\nYellow|#FFDD00\nCharcoal Gray|#4E5259\nSilver Gray|#B4BBC3\nCream|#F0E5CB\nVegas Gold|#C5B783\nAthletic Gold|#FFB81C\nBrown|#693D2B" },
+    { "type": "textarea", "id": "thread_palette", "label": "Thread palette (Name|#HEX per line)", "default": "Navy|#14223D\nRoyal Blue|#1B45C6\nCarolina Blue|#8FC4E6\nAqua|#25C7CD\nTeal|#008385\nForest Green|#154734\nKelly Green|#009739\nNeon Green|#9BFA20\nPurple|#582C83\nPink|#F77EB7\nMaroon|#590F2B\nCardinal Red|#981C32\nRed|#C6161C\nBurnt Orange|#BF5700\nTennessee Orange|#FF8200\nYellow|#FFDD00\nBlack|#101114\nCharcoal Gray|#4E5259\nSilver|#C0C6CD\nWhite|#FFFFFF\nIvory|#FFF9E9\nVegas Gold|#C5B783\nGold|#E9AA26\nBrown|#693D2B" },
+    { "type": "textarea", "id": "thread_codes", "label": "Thread supplier codes (Name|CODE per line)", "info": "Required for production. Empty = code TBC on work orders." },
+    { "type": "textarea", "id": "leather_codes", "label": "Leather supplier codes (Name|CODE per line)" },
+    { "type": "header", "content": "Pricing & fit" },
+    { "type": "number", "id": "unit_cents", "label": "Embroidery per spot (cents) — display only", "default": 500, "info": "Charged through the Embroidery variant option, never by this number." },
+    { "type": "text", "id": "fallback_sizes", "label": "Sizes if the product has no Size option", "default": "" },
+    { "type": "richtext", "id": "size_method", "label": "Sizing method" },
+    { "type": "text", "id": "ship_window", "label": "Production / ship estimate" },
+    { "type": "richtext", "id": "policy", "label": "Custom-order policy" },
+    { "type": "url", "id": "team_url", "label": "Team orders page" },
+    { "type": "url", "id": "size_guide_url", "label": "Size guide page" },
+    { "type": "text", "id": "artwork_endpoint", "label": "Private artwork upload endpoint", "info": "HTTPS endpoint of the merchant's art-upload app/backend. Empty = logos can be previewed but not purchased." },
+    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+  ],
+  "blocks": [
+    { "type": "leather", "name": "Leather (rendered)", "settings": [
+      { "type": "text", "id": "name", "label": "Name", "default": "Navy Blue" },
+      { "type": "color", "id": "hex", "label": "Approved sRGB swatch", "default": "#152039" },
+      { "type": "image_picker", "id": "render", "label": "Matched 1536×1024 render", "info": "Same camera, scale and crop as every other render. Without an image the color is disabled." },
+      { "type": "checkbox", "id": "light_leather", "label": "Light leather (auto thread = navy)", "default": false }
+    ] }
+  ],
+  "presets": [ { "name": "Baller Belt Studio", "blocks": [
+    { "type": "leather", "settings": { "name": "Navy Blue", "hex": "#152039" } },
+    { "type": "leather", "settings": { "name": "Royal Blue", "hex": "#1B45C6" } },
+    { "type": "leather", "settings": { "name": "Carolina Blue", "hex": "#8FC4E6", "light_leather": true } },
+    { "type": "leather", "settings": { "name": "Red", "hex": "#C6161C" } },
+    { "type": "leather", "settings": { "name": "Black", "hex": "#161719" } },
+    { "type": "leather", "settings": { "name": "White", "hex": "#ECECEA", "light_leather": true } }
+  ] } ]
+}
+{% endschema %}

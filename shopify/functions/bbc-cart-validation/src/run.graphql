@@ -1,0 +1,14 @@
+query RunInput {
+  cart {
+    lines {
+      id
+      design: attribute(key: "_design") { value }
+      artwork: attribute(key: "_artwork_id") { value }
+      merchandise {
+        ... on ProductVariant {
+          selectedOptions { name value }
+        }
+      }
+    }
+  }
+}

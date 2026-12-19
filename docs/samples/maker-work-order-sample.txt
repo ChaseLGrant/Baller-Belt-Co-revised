@@ -1,0 +1,16 @@
+BALLER BELT CO. — WORK ORDERS (DEMO: simulated order, codes unconfirmed)
+
+== Line 1 · ref line-mxv25urjwpi4 · qty 1
+Design revision: bbc-design-v1#10
+Variant: DEMO-TIER-6
+Size: 32
+Leather: Navy Blue #152039 · code TBC
+Buckle: Silver-tone
+Font: Athletic block (preview font — confirm)
+  Belt tip        "07"  thread White #FFFFFF · code TBC
+  Opposite front  "CG"  thread White #FFFFFF · code TBC
+  Back left hip   "24"  thread White #FFFFFF · code TBC
+  Center back     "GRANT"  thread Gold #E9AA26 · code TBC
+  Back right hip  "CA"  thread White #FFFFFF · code TBC
+  Inside text     "FOR DAD"  thread Pink #F77EB7 · code TBC
+Embroidery spots: 6 · surcharge $30
