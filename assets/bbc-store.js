@@ -159,7 +159,6 @@
       const d = l.design;
       const props = el('dl', { className: 'cart-props' });
       for (const [k, v] of Object.entries(l.properties)) if (!k.startsWith('_')) props.append(el('dt', { textContent: k }), el('dd', { textContent: v }));
-      if (d.spotTypes?.inside === 'text') props.append(el('dt', { textContent: 'Inside text' }), el('dd', { textContent: d.spots.inside + ' — ' + d.threads.inside + ' thread' }));
       const img = l.thumb ? el('img', { src: l.thumb, width: 160, height: 107, alt: d.leather + ' belt design preview' }) : el('div', { className: 'cart-thumb-fallback' });
       if (!l.thumb) img.style.background = d.leatherHex;
       const qtyIn = el('input', { type: 'number', min: 1, max: 99, value: l.quantity, className: 'qty' });
