@@ -1,0 +1,478 @@
+[
+  {
+    "name": "Starts with six empty spots at +$0",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Camera target for tip",
+    "ok": true,
+    "detail": "tip"
+  },
+  {
+    "name": "Running total after tip = +$5",
+    "ok": true,
+    "detail": "5"
+  },
+  {
+    "name": "Bar subtotal shows +$5",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Camera target for opposite",
+    "ok": true,
+    "detail": "opposite"
+  },
+  {
+    "name": "Running total after opposite = +$10",
+    "ok": true,
+    "detail": "10"
+  },
+  {
+    "name": "Bar subtotal shows +$10",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Camera target for backLeft",
+    "ok": true,
+    "detail": "backLeft"
+  },
+  {
+    "name": "Running total after backLeft = +$15",
+    "ok": true,
+    "detail": "15"
+  },
+  {
+    "name": "Bar subtotal shows +$15",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Camera target for back",
+    "ok": true,
+    "detail": "back"
+  },
+  {
+    "name": "Running total after back = +$20",
+    "ok": true,
+    "detail": "20"
+  },
+  {
+    "name": "Bar subtotal shows +$20",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Camera target for backRight",
+    "ok": true,
+    "detail": "backRight"
+  },
+  {
+    "name": "Running total after backRight = +$25",
+    "ok": true,
+    "detail": "25"
+  },
+  {
+    "name": "Bar subtotal shows +$25",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Camera target for inside",
+    "ok": true,
+    "detail": "inside"
+  },
+  {
+    "name": "Running total after inside = +$30",
+    "ok": true,
+    "detail": "30"
+  },
+  {
+    "name": "Bar subtotal shows +$30",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Drag rotates the 360° model (free rotation)",
+    "ok": true,
+    "detail": "0→288"
+  },
+  {
+    "name": "Rotate-right ×6 completes a full turn and keeps the design",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "24 leather swatches present",
+    "ok": true,
+    "detail": "24"
+  },
+  {
+    "name": "All 24 leathers × both finishes apply with the exact swatch hex and keep all six marks",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Switching metal leaves the leather pixels unchanged",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "White for all, Gold center back, Pink inside",
+    "ok": true,
+    "detail": "{\"tip\":\"White\",\"opposite\":\"White\",\"backLeft\":\"White\",\"back\":\"Gold\",\"backRight\":\"White\",\"inside\":\"Pink\"}"
+  },
+  {
+    "name": "Summary thread reads \"Mixed\" (never used as a production code)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Tennessee Orange: three thread colors persist, only leather changes",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "\"Use main\" returns Center back to the shared White",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Low-contrast choice warns without changing the selection",
+    "ok": true,
+    "detail": "Low contrast on belt tip, center back, inside text. Try Navy for clearer lettering."
+  },
+  {
+    "name": "All spots blank = $0 regardless of thread choices",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Restore full design (+$30)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "07 → 00 still +$30 and stored as the string \"00\"",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Clearing back left hip → +$25",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Review step reached after choosing a size",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "__png_pair",
+    "files": [
+      "/home/user/Baller-Belt-Co-revised/tests/out/export-private-off.png",
+      "/home/user/Baller-Belt-Co-revised/tests/out/export-private-on.png"
+    ]
+  },
+  {
+    "name": "Private .txt includes inside message and thread codes/hex",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No console errors during main test",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "WebGL disabled: labeled placement guide + all six fields",
+    "ok": true,
+    "detail": "{\"flat\":true,\"alt\":true,\"fields\":6}"
+  },
+  {
+    "name": "Logo test starts at $0",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Selecting a file costs nothing",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Logo on both hips + center back = +$15",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Camera turns to the last logo spot",
+    "ok": true,
+    "detail": "backRight"
+  },
+  {
+    "name": "Type 07 on tip → +$20",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Tip switched to logo keeps +$20 and hides text",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Deselecting the tip logo restores 07",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Replacing with JPEG preserves placements",
+    "ok": true,
+    "detail": "[\"backLeft\",\"back\",\"backRight\"]"
+  },
+  {
+    "name": "Logo on all six = +$30",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Corrupted file shows an error and preserves the valid JPEG selection",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "getLogoFile() returns the original unmodified file",
+    "ok": true,
+    "detail": "{\"name\":\"logo.jpg\",\"size\":6872}"
+  },
+  {
+    "name": "Mixed logo + text sends only active marks",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Remove clears every logo placement and restores earlier text",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No console errors during logo test",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Review is blocked until a size is chosen",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Design, size and step survive a refresh",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Add is disabled until confirmation",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Failed add shows a recoverable error and keeps the design",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Reset offers undo",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Two differently personalized belts of the same variant stay separate",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Edit reopens the first belt on its proof",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Edit link label is \"Update Belt in Cart\"",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Edit row returns directly to the proof",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Confirmation resets after edits",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Only the first line changed; second line intact",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Work orders match cart (GRANTS, 24, sizes, surcharges)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Cart line shows thread names",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Mismatched pricing tier is rejected",
+    "ok": true,
+    "detail": "[\"Price tier mismatch: expected 6 spots, got 3.\"]"
+  },
+  {
+    "name": "Tampered embroidery total is rejected",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Overlong inside message is limited to 14 with in-place feedback",
+    "ok": true,
+    "detail": "{\"v\":\"FOR MY DAD AND\",\"hint\":\"Inside text is limited to 14 characters in this preview (to be confirmed with the maker).\"}"
+  },
+  {
+    "name": "Unavailable color falls back visibly (no false success)",
+    "ok": true,
+    "detail": "{\"ok\":true,\"notices\":[\"That leather color is no longer available. Showing Navy Blue.\"]}"
+  },
+  {
+    "name": "Shared build file omits the inside message unless opted in, and has no size",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Opt-in includes the inside message",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No personal text in URL",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "No console errors during cart test",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Spreadsheet paste keeps leading zeros (00, 07)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Roster flags duplicates, missing number and invalid size",
+    "ok": true,
+    "detail": "⚠ Player 2: Duplicate number | ⚠ Player 3: Duplicate number | ⚠ Player 4: Missing number | ⚠ Player 5: Size 31 not offered"
+  },
+  {
+    "name": "Quantities calculated from rows",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Quote blocked until rows are fixed (no fake submission)",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "375px: belt, first interaction and Build My Belt visible without scrolling",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "375px: no horizontal overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "375px: studio touch targets ≥ 44px",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "390px: belt, first interaction and Build My Belt visible without scrolling",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "390px: no horizontal overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "390px: studio touch targets ≥ 44px",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "768px: belt, first interaction and Build My Belt visible without scrolling",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "768px: no horizontal overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "768px: studio touch targets ≥ 44px",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "1440px: belt, first interaction and Build My Belt visible without scrolling",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "1440px: no horizontal overflow",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "1440px: studio touch targets ≥ 44px",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Keyboard focus is visible",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Leather can be chosen with the keyboard",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Reduced motion: camera jumps immediately to the tip",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "Every color has a text label",
+    "ok": true,
+    "detail": ""
+  },
+  {
+    "name": "__perf",
+    "lcp_ms": 2544,
+    "cls": 0,
+    "swatch_tap_ms": 12,
+    "first_number_input_ms_incl_webgl_init": 2750,
+    "later_number_input_ms": 471,
+    "conditions": "Chromium headless, 390×844 @3x, 4× CPU throttle, 1.6 Mbps / 150 ms RTT, served from localhost"
+  }
+]
