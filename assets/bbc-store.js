@@ -4,6 +4,8 @@
  */
 (() => {
   const C = window.BBC_CONFIG;
+  // Storage can be unavailable (private mode, sandboxed frames): never let it break the page.
+  const store = { get: k => { try { return localStorage.getItem(k); } catch (_) { return null; } }, set: (k, v) => { try { localStorage.setItem(k, v); } catch (_) { } } };
   const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
   const studio = $('#studio');
   const titles = { tip: 'Belt tip', opposite: 'Opposite front', backLeft: 'Back left hip', back: 'Center back', backRight: 'Back right hip', inside: 'Inside text' };
@@ -39,7 +41,7 @@
   $('[data-size-rows]').append(...C.sizes.map(s => el('tr', {}, el('td', { textContent: s }), el('td', { textContent: 'To be confirmed' }))));
 
   // ---------- Analytics: consent-gated, allowlisted, no personal text ----------
-  let consent = localStorage.getItem('bbc-consent') === 'yes';
+  let consent = store.get('bbc-consent') === 'yes';
   const sent = new Set();
   const ALLOWED_PROPS = ['step', 'count', 'leather', 'finish', 'quantity', 'rows', 'method'];
   const track = (event, props = {}, once) => {
@@ -51,7 +53,7 @@
   };
   const consentBtn = $('[data-consent]');
   const showConsent = () => $('[data-consent-state]').textContent = consent ? 'on' : 'off';
-  consentBtn.addEventListener('click', () => { consent = !consent; localStorage.setItem('bbc-consent', consent ? 'yes' : 'no'); showConsent(); });
+  consentBtn.addEventListener('click', () => { consent = !consent; store.set('bbc-consent', consent ? 'yes' : 'no'); showConsent(); });
   showConsent();
 
   // ---------- Header / routing ----------
@@ -59,14 +61,14 @@
   navToggle.addEventListener('click', () => { const o = navToggle.getAttribute('aria-expanded') !== 'true'; navToggle.setAttribute('aria-expanded', String(o)); nav.classList.toggle('open', o); });
   const route = () => {
     const h = location.hash;
-    let r = h.startsWith('#/') ? h.slice(2) || 'home' : 'home';
+    let r = h.slice(1);
     if (!['home', 'shop', 'team', 'size-guide'].includes(r)) r = 'home';
     $$('[data-route]').forEach(s => s.hidden = s.dataset.route !== r);
     $$('[data-nav]').forEach(a => a.toggleAttribute('aria-current', a.dataset.nav === r));
     nav.classList.remove('open'); navToggle.setAttribute('aria-expanded', 'false');
     if (r === 'team') renderTeam();
     if (h === '#build') { studio.setMode?.('build'); setTimeout(() => $('#build').scrollIntoView({ block: 'start' }), 0); }
-    else if (h.startsWith('#/')) window.scrollTo(0, 0);
+    else if (['#shop', '#team', '#size-guide', '#home'].includes(h)) window.scrollTo(0, 0);
   };
   window.addEventListener('hashchange', route);
 
@@ -79,7 +81,7 @@
 
   // ---------- Cart (SIMULATED: localStorage). Shopify version: /cart/add.js + line item properties. ----------
   const CART_KEY = 'bbc-cart-v1';
-  let cart = []; try { cart = JSON.parse(localStorage.getItem(CART_KEY) || '[]'); } catch (_) { cart = []; }
+  let cart = []; try { cart = JSON.parse(store.get(CART_KEY) || '[]'); } catch (_) { cart = []; }
   const saveCart = () => { try { localStorage.setItem(CART_KEY, JSON.stringify(cart)); } catch (e) { throw Error('Your browser storage is full.'); } };
   const drawer = $('aside.cart'), scrim = $('.drawer-scrim');
   let lastFocus = null;
@@ -266,9 +268,9 @@
   });
 
   // ---------- Team orders ----------
-  let roster = []; try { roster = JSON.parse(localStorage.getItem('bbc-roster-v1') || '[]'); } catch (_) { }
-  let useNames = localStorage.getItem('bbc-roster-names') === 'yes';
-  const saveRoster = () => { localStorage.setItem('bbc-roster-v1', JSON.stringify(roster)); localStorage.setItem('bbc-roster-names', useNames ? 'yes' : 'no'); };
+  let roster = []; try { roster = JSON.parse(store.get('bbc-roster-v1') || '[]'); } catch (_) { }
+  let useNames = store.get('bbc-roster-names') === 'yes';
+  const saveRoster = () => { store.set('bbc-roster-v1', JSON.stringify(roster)); store.set('bbc-roster-names', useNames ? 'yes' : 'no'); };
   const tbody = $('[data-roster]');
   const normSize = s => { const v = String(s || '').trim().replace(/[^0-9]/g, ''); return v; };
   function rowIssues() {

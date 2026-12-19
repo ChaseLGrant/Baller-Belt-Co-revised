@@ -242,7 +242,7 @@ async function savedDownload(p, action, name) { const [d] = await Promise.all([p
 
   // ================= TEAM ROSTER =================
   p = await fresh(b, { width: 768, height: 1024 });
-  await p.goto(BASE + '#/team'); await p.waitForTimeout(300);
+  await p.goto(BASE + '#team'); await p.waitForTimeout(300);
   await p.click('[data-team-paste-toggle]');
   await p.fill('#team-paste', '00\t28\n07\t30\n07\t32\n\t34\n12\t31\n24\t36');
   await p.click('[data-team-import]');

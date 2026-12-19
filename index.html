@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
 <title>Baller Belt Co. — Custom leather baseball belts</title>
+<meta name="claude:search" content="A demo storefront and belt builder for custom leather baseball belts. Pick a leather color and buckle finish, stitch a number, names and an inside message, rotate a 3D belt, choose a size and review a proof. Includes looks, team roster orders, a size guide and a simulated cart. A product customizer and configurator.">
 <meta name="description" content="Build a custom leather baseball belt: your number on the tip, names on the back and a private message on the inside.">
 <link rel="preload" as="image" href="assets/renders/bbc-navy-768.webp" imagesrcset="assets/renders/bbc-navy-768.webp 768w, assets/renders/bbc-navy.webp 1536w" imagesizes="(min-width:951px) 62vw, 100vw" fetchpriority="high">
 <link rel="preload" as="font" type="font/woff2" href="assets/fonts/barlow-condensed-800-latin.woff2" crossorigin>
@@ -14,13 +15,13 @@
 <a class="skip" href="#main">Skip to content</a>
 <div class="demo-ribbon" role="note"><b>Demo store</b><span class="long"> · sample catalog and simulated cart</span> · no real orders <button type="button" class="link" data-open="demo-notes">What's demo?</button></div>
 <header class="site-header">
-  <a class="wordmark" href="#/" aria-label="Baller Belt Co. home">BALLER<span>BELT</span>CO.</a>
+  <a class="wordmark" href="#home" aria-label="Baller Belt Co. home">BALLER<span>BELT</span>CO.</a>
   <button type="button" class="nav-toggle" aria-expanded="false" aria-controls="site-nav"><span class="sr">Menu</span><i></i></button>
   <nav id="site-nav" class="site-nav" aria-label="Main">
     <a href="#build" data-nav="build">Build Your Belt</a>
-    <a href="#/team" data-nav="team">Team Orders</a>
-    <a href="#/shop" data-nav="shop">Shop Belts</a>
-    <a href="#/size-guide" data-nav="size-guide">Size Guide</a>
+    <a href="#team" data-nav="team">Team Orders</a>
+    <a href="#shop" data-nav="shop">Shop Belts</a>
+    <a href="#size-guide" data-nav="size-guide">Size Guide</a>
   </nav>
   <button type="button" class="cart-btn" data-open="cart" aria-label="Cart, 0 items">Cart <b data-cart-count>0</b></button>
 </header>
@@ -215,7 +216,7 @@
           <text x="160" y="22" text-anchor="middle" font-size="12" font-family="system-ui,sans-serif" fill="#6e1f1f">soft tape · through the belt loops</text>
         </svg>
         <p class="bbs-small" data-size-method></p>
-        <p class="bbs-small"><b>Buying as a gift?</b> Measure a belt they already wear in their game pants, or the waist size of those pants, and check it against the size guide. <a href="#/size-guide">Open the size guide</a>.</p>
+        <p class="bbs-small"><b>Buying as a gift?</b> Measure a belt they already wear in their game pants, or the waist size of those pants, and check it against the size guide. <a href="#size-guide">Open the size guide</a>.</p>
       </div>
     </section>
 
@@ -235,13 +236,13 @@
         <button class="bbs-png" type="button">Download design image (.png)</button>
         <button class="bbs-save" type="button">Download private details, incl. inside message (.txt)</button>
         <button class="bbs-sendbuild" type="button" data-open="send">Send My Build</button>
-        <a class="bbs-teamlink" href="#/team">Turn this into a team order →</a>
+        <a class="bbs-teamlink" href="#team">Turn this into a team order →</a>
       </div>
     </section>
 
     <div class="bbs-hero-cta">
       <button type="button" class="bbs-action bbs-start">Build My Belt <span aria-hidden="true">→</span></button>
-      <a href="#/team" class="bbs-team-link">Outfit My Team</a>
+      <a href="#team" class="bbs-team-link">Outfit My Team</a>
       <p class="bbs-start-meta"><span data-start-price></span> · <span data-lead-time></span></p>
     </div>
 
@@ -294,7 +295,7 @@
     <p class="eyebrow">Team orders</p>
     <h2 id="teamt-h">One design. Every player's number.</h2>
     <p>Build the team belt once. Paste your roster with sizes and numbers — leading zeros stay put — and get one proof per player.</p>
-    <a class="btn" href="#/team">Outfit My Team</a>
+    <a class="btn" href="#team">Outfit My Team</a>
   </div>
   <ol class="roster-sample" aria-label="Example roster">
     <li><b>00</b><span>Size 28</span></li><li><b>07</b><span>Size 30</span></li><li><b>12</b><span>Size 32</span></li><li><b>24</b><span>Size 34</span></li>
@@ -303,12 +304,12 @@
 
 <section class="standard" aria-labelledby="std-h">
   <div class="sec-head"><p class="eyebrow">No embroidery needed?</p><h2 id="std-h">Standard belts</h2></div>
-  <p>Pick a leather, a buckle finish and a size. That's it. <a href="#/shop">Shop belts →</a></p>
+  <p>Pick a leather, a buckle finish and a size. That's it. <a href="#shop">Shop belts →</a></p>
 </section>
 
 <section class="faq" aria-labelledby="faq-h">
   <div class="sec-head"><p class="eyebrow">Questions</p><h2 id="faq-h">Fit, shipping & returns</h2></div>
-  <details><summary>How do I pick a size?</summary><p data-size-method></p><p><a href="#/size-guide">Size guide</a></p></details>
+  <details><summary>How do I pick a size?</summary><p data-size-method></p><p><a href="#size-guide">Size guide</a></p></details>
   <details><summary>When will my belt ship?</summary><p><span data-lead-time></span>. You'll see the estimated window again on your proof before you buy.</p></details>
   <details><summary>Can I return a personalized belt?</summary><p data-policy></p></details>
   <details><summary>Will the color match my screen exactly?</summary><p>Swatches are digital references. Leather and thread vary slightly by batch, and every screen shows color differently.</p></details>
@@ -331,7 +332,7 @@
         <button type="button" data-qmetal="silver" aria-pressed="true">Silver-tone</button>
         <button type="button" data-qmetal="gold" aria-pressed="false">Gold-tone</button>
       </div>
-      <div class="bbs-label">Size <a href="#/size-guide" class="small-link">Size guide</a></div>
+      <div class="bbs-label">Size <a href="#size-guide" class="small-link">Size guide</a></div>
       <div class="quick-sizes" role="group" aria-label="Size"></div>
       <p class="quick-error" role="alert" hidden>Choose a size first.</p>
       <p class="bbs-small">Price set in Shopify (demo has no base price).</p>
@@ -430,7 +431,7 @@
 <footer class="site-footer">
   <div class="wordmark">BALLER<span>BELT</span>CO.</div>
   <nav aria-label="Footer">
-    <a href="#/size-guide">Size guide</a><a href="#/team">Team orders</a><a href="#/shop">Shop belts</a>
+    <a href="#size-guide">Size guide</a><a href="#team">Team orders</a><a href="#shop">Shop belts</a>
     <button type="button" class="link" data-open="demo-notes">About this demo</button>
     <button type="button" class="link" data-consent>Analytics consent: <span data-consent-state>off</span></button>
   </nav>
