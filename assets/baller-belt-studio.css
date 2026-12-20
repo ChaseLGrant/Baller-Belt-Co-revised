@@ -301,3 +301,4 @@ baller-belt-studio .bbs-reset{min-width:44px;min-height:44px;padding:0 4px}
  baller-belt-studio[data-mode=hero] .bbs-panel{padding-top:8px}
  baller-belt-studio[data-mode=hero] .bbs-more-colors{min-height:36px}
 }
+baller-belt-studio[data-tip-off] .bbs-hero-number{display:none}

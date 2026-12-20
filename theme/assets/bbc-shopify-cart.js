@@ -1,6 +1,7 @@
 /*
- * Baller Belt Co. — Shopify cart adapter for <baller-belt-studio>.
- * PROPOSED FILE. Uses Shopify's locale-aware AJAX Cart API (window.Shopify.routes.root + 'cart/…').
+ * Baller Belt Co. — Shopify cart adapter for <baller-belt-studio>, written for Prestige 8.3.0.
+ * Uses Shopify's locale-aware AJAX Cart API and Prestige's own events (cart:prepare-bundled-sections → cart:change),
+ * so the theme's cart drawer and count update exactly as they do for any other product. Kickflip is not touched.
  * - Picks the real variant for (Size, Embroidery spot count). Price comes from Shopify, never from the browser.
  * - Sends readable line item properties. The inside text is a normal (visible) property because the maker
  *   must see it; it is never sent to analytics or put in a URL.
@@ -19,6 +20,13 @@
     return j;
   };
   const getCart = () => fetch(root + 'cart.js', { headers: { Accept: 'application/json' } }).then(r => r.json());
+  // Ask Prestige which sections (cart drawer, etc.) to re-render, like its own product form does.
+  const bundled = () => { const sections = []; document.documentElement.dispatchEvent(new CustomEvent('cart:prepare-bundled-sections', { bubbles: true, detail: { sections } })); return sections; };
+  const announce = async (sections, payload) => {
+    const cart = await getCart();
+    cart.sections = payload && payload.sections;
+    document.documentElement.dispatchEvent(new CustomEvent('cart:change', { bubbles: true, detail: { baseEvent: 'variant:add', cart } }));
+  };
 
   function wire(studio) {
     const cfg = JSON.parse(document.getElementById('bbc-variants-' + studio.dataset.sectionId).textContent);
@@ -40,12 +48,16 @@
 
     studio.onAddToCart = async ({ design: d, logoFile, editingKey }) => {
       const key = editingKey || editKey;
+      if (!cfg.ready) return { ok: false, message: "This belt isn't set up for online checkout yet (it needs Size and Embroidery options). Your design is saved on this device." };
       // Recount from normalized strings + logo spots (the server repeats this check).
       const n = Object.keys(titles).filter(k => d.spotTypes[k] === 'logo' || (d.spots[k] || '').trim()).length;
       if (n !== d.count) return { ok: false, message: 'Embroidery count mismatch. Please review again.' };
       const variant = cfg.variants.find(v => v.size === d.size && String(v.spots) === String(n));
       if (!variant) return { ok: false, message: 'That size and embroidery combination is not available.' };
       if (!variant.available) return { ok: false, message: 'Size ' + d.size + ' is currently unavailable.' };
+      // The studio shows base + $5 per spot. If the variant's real price differs, stop rather than surprise the customer.
+      const base = cfg.variants.find(v => v.size === d.size && String(v.spots) === '0');
+      if (!base || variant.price !== base.price + n * Number(studio.dataset.unitCents || 500)) return { ok: false, message: "This belt's prices are being updated. Please contact us to order." };
       const props = {
         'Leather': d.leather + (leatherCodes[d.leather] ? ' (' + leatherCodes[d.leather] + ')' : ''),
         'Buckle': d.finish === 'gold' ? 'Gold-tone' : 'Silver-tone'
@@ -70,17 +82,19 @@
       }
       props['_design'] = JSON.stringify({ schema: d.schema, revision: d.revision, leatherKey: d.leatherKey, finish: d.finish, size: d.size, leatherHex: d.leatherHex, spots: d.spots, spotTypes: d.spotTypes, threads: d.threads, threadHexes: d.threadHexes, font: 'athletic-block' });
       try {
+        const sections = bundled();
+        let last;
         if (key) {
           // Add the new version first, then remove the old line — a failure never loses the customer's belt.
           const cart = await getCart();
           const old = cart.items.find(i => i.key === key);
           if (!old) return { ok: false, message: 'That cart line changed. Please add this belt again.' };
           await cartJSON('cart/add.js', { items: [{ id: variant.id, quantity: old.quantity, properties: props }] });
-          await cartJSON('cart/change.js', { id: key, quantity: 0 });
+          last = await cartJSON('cart/change.js', { id: key, quantity: 0, sections: sections.join(',') });
         } else {
-          await cartJSON('cart/add.js', { items: [{ id: variant.id, quantity: 1, properties: props }] });
+          last = await cartJSON('cart/add.js', { items: [{ id: variant.id, quantity: 1, properties: props }], sections: sections.join(',') });
         }
-        document.dispatchEvent(new CustomEvent('cart:refresh', { bubbles: true })); // let the theme's drawer refresh
+        await announce(sections, last);
         if (key && editKey) history.replaceState(null, '', location.pathname);
         return { ok: true, message: key ? 'Cart updated.' : 'Added to cart.' };
       } catch (e) { return { ok: false, message: e.message }; }

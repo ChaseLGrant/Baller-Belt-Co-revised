@@ -17,3 +17,13 @@ node tests/acceptance.js
 ```
 
 Everything store-specific (sizes, prices, codes, variant IDs) is **demo data** in `assets/bbc-config.js`. Cart and checkout are simulated. See **[docs/HANDOFF.md](docs/HANDOFF.md)** for what's real, the merchant inputs still needed, the Shopify files and how to preview them on an unpublished theme.
+
+**Your Shopify theme:** `theme/` is your Prestige theme with the Belt Studio added. `dist/baller-belt-co-theme-with-studio.zip` uploads as an unpublished theme (HANDOFF section 9).
+
+Theme tests (liquidjs is only needed for the render step):
+```bash
+npm i --no-save liquidjs && node tests/render-theme-section.js ready && node tests/render-theme-section.js notready && node tests/render-theme-section.js limited
+```
+```bash
+node tests/theme-integration.js && node tests/validation-function.js
+```

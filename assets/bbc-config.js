@@ -4,7 +4,7 @@
  * EVERYTHING HERE MARKED `DEMO` IS SAMPLE DATA. Replace it with verified merchant
  * data (Shopify product, variants, metafields) before launch. In the Shopify theme
  * these values come from the product and section settings instead
- * (see shopify/sections/baller-belt-studio.liquid).
+ * (see theme/sections/baller-belt-studio.liquid).
  */
 window.BBC_CONFIG = {
   demo: true,
@@ -16,13 +16,13 @@ window.BBC_CONFIG = {
   // Verified by the brief: $5 USD per filled spot, 0–6 spots.
   embroideryUnitCents: 500,
 
-  // DEMO: production estimate and policy text are placeholders until the merchant confirms.
-  shipWindow: null,
+  // From the store's own FAQ (theme export, 19 Dec 2026): 10–14 business days, 14–21 overseas; no cancellations.
+  shipWindow: 'Usually arrives in 10–14 business days (14–21 overseas)',
   customOrderPolicy:
-    'DEMO POLICY — replace with the store\'s real custom-order policy. Personalized belts are made to order; confirm size and spelling before purchase.',
+    'Every belt is custom-made, so orders can\'t be canceled once placed. Please check the size and the exact spelling before you buy.',
 
-  // DEMO sizes. Replace with the maker's verified size range and sizing method.
-  sizes: ['22', '24', '26', '28', '30', '32', '34', '36', '38', '40', '42', '44'],
+  // Sizes 26–36 come from the store's team-belt page. The single-belt size range is still unconfirmed.
+  sizes: ['26', '28', '30', '32', '34', '36'],
   sizeMethod:
     'DEMO guidance — measure around the waist over game pants, through the belt loops, with a soft tape. Confirm the maker\'s sizing rule before launch.',
 

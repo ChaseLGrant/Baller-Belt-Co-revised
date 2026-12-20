@@ -468,11 +468,11 @@
   },
   {
     "name": "__perf",
-    "lcp_ms": 2540,
+    "lcp_ms": 2532,
     "cls": 0,
-    "swatch_tap_ms": 17,
-    "first_number_input_ms_incl_webgl_init": 2134,
-    "later_number_input_ms": 540,
+    "swatch_tap_ms": 11,
+    "first_number_input_ms_incl_webgl_init": 1996,
+    "later_number_input_ms": 425,
     "conditions": "Chromium headless, 390×844 @3x, 4× CPU throttle, 1.6 Mbps / 150 ms RTT, served from localhost"
   }
 ]

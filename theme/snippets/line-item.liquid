@@ -69,6 +69,8 @@ Supported variables
             {%- endfor -%}
           </ul>
         {%- endunless -%}
+
+        {%- render 'bbc-cart-edit-link', line_item: line_item -%}{%- comment -%}Baller Belt Co. studio{%- endcomment -%}
       {%- endcapture -%}
 
       {%- if secondary_information != blank -%}

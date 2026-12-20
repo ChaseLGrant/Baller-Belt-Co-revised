@@ -42,6 +42,11 @@ Supported variables
     assign show_secondary_image = show_secondary_image | default: settings.show_secondary_image, allow_false: true
     assign show_swatches = show_swatches | default: true, allow_false: true
   endif
+
+  # Baller Belt Co.: studio belts need a design, so no quick buy for them.
+  if product.template_suffix == 'belt-studio'
+    assign show_quick_buy = false
+  endif
 -%}
 
 <product-card class="product-card" {% if reveal %}reveal-on-scroll="true"{% endif %} handle="{{ product.handle | escape }}">

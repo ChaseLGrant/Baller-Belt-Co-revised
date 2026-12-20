@@ -4,6 +4,13 @@ query RunInput {
       id
       design: attribute(key: "_design") { value }
       artwork: attribute(key: "_artwork_id") { value }
+      tip: attribute(key: "Belt tip") { value }
+      opposite: attribute(key: "Opposite front") { value }
+      backLeft: attribute(key: "Back left hip") { value }
+      back: attribute(key: "Center back") { value }
+      backRight: attribute(key: "Back right hip") { value }
+      inside: attribute(key: "Inside text") { value }
+      lining: attribute(key: "Inside lining") { value }
       merchandise {
         ... on ProductVariant {
           selectedOptions { name value }

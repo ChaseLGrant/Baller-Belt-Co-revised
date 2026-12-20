@@ -1,0 +1,170 @@
+/*
+ * Baller Belt Co. Belt Studio product template.
+ * Assign it to a product that has a "Size" option and an "Embroidery" option (0 to 6 spots).
+ * The FAQ is copied unchanged from product.custom-baller-belt.json.
+ */
+{
+  "sections": {
+    "studio": {
+      "type": "baller-belt-studio",
+      "blocks": {
+        "leather_1": {
+          "type": "leather",
+          "settings": {
+            "name": "Navy Blue",
+            "hex": "#152039",
+            "asset_name": "bbc-navy.webp",
+            "light_leather": false
+          }
+        },
+        "leather_2": {
+          "type": "leather",
+          "settings": {
+            "name": "Royal Blue",
+            "hex": "#1B45C6",
+            "asset_name": "bbc-royal.webp",
+            "light_leather": false
+          }
+        },
+        "leather_3": {
+          "type": "leather",
+          "settings": {
+            "name": "Carolina Blue",
+            "hex": "#8FC4E6",
+            "asset_name": "bbc-carolina.webp",
+            "light_leather": true
+          }
+        },
+        "leather_4": {
+          "type": "leather",
+          "settings": {
+            "name": "Red",
+            "hex": "#C6161C",
+            "asset_name": "bbc-red.webp",
+            "light_leather": false
+          }
+        },
+        "leather_5": {
+          "type": "leather",
+          "settings": {
+            "name": "Black",
+            "hex": "#161719",
+            "asset_name": "bbc-black.webp",
+            "light_leather": false
+          }
+        },
+        "leather_6": {
+          "type": "leather",
+          "settings": {
+            "name": "White",
+            "hex": "#ECECEA",
+            "asset_name": "bbc-white.webp",
+            "light_leather": true
+          }
+        }
+      },
+      "block_order": [
+        "leather_1",
+        "leather_2",
+        "leather_3",
+        "leather_4",
+        "leather_5",
+        "leather_6"
+      ],
+      "settings": {
+        "start_mode": "build",
+        "category": "Custom leather baseball belts",
+        "heading": "Your number on the outside. Your story on the inside.",
+        "heading_tag": "h1",
+        "disabled_spots": "",
+        "gold_asset": "bbc-gold.webp",
+        "team_asset": "bbc-carolina.webp",
+        "team_palette": "Aqua|#25C7CD\nTeal|#008385\nForest Green|#154734\nKelly Green|#009739\nNeon Green|#9BFA20\nPurple|#582C83\nPink|#F77EB7\nMaroon|#590F2B\nCardinal Red|#981C32\nBurnt Orange|#BF5700\nTennessee Orange|#FF8200\nYellow|#FFDD00\nCharcoal Gray|#4E5259\nSilver Gray|#B4BBC3\nCream|#F0E5CB\nVegas Gold|#C5B783\nAthletic Gold|#FFB81C\nBrown|#693D2B",
+        "thread_palette": "Navy|#14223D\nRoyal Blue|#1B45C6\nCarolina Blue|#8FC4E6\nAqua|#25C7CD\nTeal|#008385\nForest Green|#154734\nKelly Green|#009739\nNeon Green|#9BFA20\nPurple|#582C83\nPink|#F77EB7\nMaroon|#590F2B\nCardinal Red|#981C32\nRed|#C6161C\nBurnt Orange|#BF5700\nTennessee Orange|#FF8200\nYellow|#FFDD00\nBlack|#101114\nCharcoal Gray|#4E5259\nSilver|#C0C6CD\nWhite|#FFFFFF\nIvory|#FFF9E9\nVegas Gold|#C5B783\nGold|#E9AA26\nBrown|#693D2B",
+        "unit_cents": 500,
+        "fallback_sizes": "26,28,30,32,34,36",
+        "size_method": "<p>Sizing method to be confirmed by Baller Belt Co.</p>",
+        "ship_window": "Usually arrives in 10–14 business days (14–21 overseas)",
+        "policy": "<p>Every belt is custom-made, so orders can’t be canceled once placed.</p>",
+        "color_scheme": "scheme-1"
+      }
+    },
+    "faq": {
+      "type": "faq",
+      "blocks": {
+        "question_F6ntrY": {
+          "type": "question",
+          "settings": {
+            "question": "DO YOU SHIP OVERSEAS?",
+            "answer": "<p>Yes, we ship all over the world. Shipping costs will apply, and will be added at checkout. We run discounts and promotions all year, so stay tuned for exclusive deals.</p>"
+          }
+        },
+        "question_AmNiJq": {
+          "type": "question",
+          "settings": {
+            "question": "HOW LONG WILL IT TAKE TO GET MY ORDER?",
+            "answer": "<p>It depends on where you are. Orders processed here will take 10-14 business days to arrive. Overseas deliveries can take anywhere from 14-21 days. Delivery details will be provided in your confirmation email.</p>"
+          }
+        },
+        "question_gPcAGM": {
+          "type": "question",
+          "settings": {
+            "question": "WHAT METERIALS DO YOU USE?",
+            "answer": "<p>We use only the best materials. All our belts are made with high-quality pure leather from Italy.</p>"
+          }
+        },
+        "question_RzqBjD": {
+          "type": "question",
+          "settings": {
+            "question": "WHAT PRINTING OPTIONS DO YOU OFFER?",
+            "answer": "<p>All our belt designs are embroidered. Embroidery has text and / or images embroidered on to a 3 areas of the belt - on the front, side, and on the inner back. Images will be simplified somewhat due to the nature of embroidery.</p>"
+          }
+        },
+        "question_qAYUpY": {
+          "type": "question",
+          "settings": {
+            "question": "CAN I CANCEL MY ORDER?",
+            "answer": "<p>Unfortunately, due to the nature of our product that is custom-made, once an order is placed, it cannot be canceled.</p>"
+          }
+        }
+      },
+      "block_order": [
+        "question_F6ntrY",
+        "question_AmNiJq",
+        "question_gPcAGM",
+        "question_RzqBjD",
+        "question_qAYUpY"
+      ],
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": true,
+        "show_categories": false,
+        "subheading": "Need help?",
+        "title": "CUSTOM BELT FAQs",
+        "content": ""
+      }
+    },
+    "related-products": {
+      "type": "related-products",
+      "settings": {
+        "color_scheme": "",
+        "separate_section_with_border": false,
+        "hide_product_information": false,
+        "stack_products": false,
+        "recommendations_count": 10,
+        "products_per_row_mobile": "2",
+        "products_per_row_desktop": 4,
+        "horizontal_spacing_factor": 1.2,
+        "vertical_spacing_factor": 1.6,
+        "subheading": "",
+        "title": "Related products",
+        "content": ""
+      }
+    }
+  },
+  "order": [
+    "studio",
+    "faq",
+    "related-products"
+  ]
+}

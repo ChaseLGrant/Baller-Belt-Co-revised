@@ -1,7 +1,37 @@
 # Baller Belt Co. — Handoff
 
-**Status:** working demo storefront + proposed Shopify files. **Nothing was published, no live product, app or order was touched, no money spent.**
-I had no Shopify theme, product export, store access or brand files — only `Baller_Belt_Preview.html` and the brief. So everything store-specific runs on clearly labeled **demo data** in one file: `assets/bbc-config.js`.
+**Status:** working demo storefront, plus the Belt Studio fitted into your real theme (Prestige 8.3.0, exported 19 Dec 2026) as an **upload-ready, unpublished copy**: `dist/baller-belt-co-theme-with-studio.zip`. **Nothing was published. No live product, app or order was touched, and no money was spent.**
+The demo (`index.html`) still runs on labeled demo data in `assets/bbc-config.js`, now updated with facts from your theme (delivery times, no-cancellation policy, sizes 26–36).
+
+## 0. Your theme: what I found and what I changed
+
+**Found in the export (left exactly as it was):**
+- **Prestige 8.3.0** (Maestrooo). Your logo, fonts, colors, menus and all other pages are unchanged.
+- **Kickflip (MyCustomizer)**, the older version that runs through theme files (`*.mczr.liquid`, `templates/product.mczr*.liquid`, and a cart script rendered in `sections/main-cart.liquid`). Not touched. Kickflip sets its own prices, so the studio's $5-per-spot pricing can't run through it. The studio uses its own product instead (see section 5).
+- **Upload-Lift** (image uploads on the team-belt page), **Shopify Forms** and **Inbox** app embeds. Not touched.
+- `product.custom-baller-belt` has a "CUSTOMIZE MY BELT" button, with buy buttons and the variant picker turned off. `product.custom-team-belt` has Upload-Lift and per-size (26–36) quantity and jersey-number fields.
+- Your FAQ says: ships worldwide; **10–14 business days, 14–21 overseas**; "high-quality pure leather from Italy"; embroidery on **3 areas (front, side, inner back)**; custom orders **can't be canceled**. The studio's default ship window and policy text use these words.
+- The homepage testimonials read like template sample text (court, slam dunk, metallic studs, fashion designer). **Check them.** If they aren't from real customers, remove them before launch. The studio shows no reviews.
+
+**Added (20 new files; none of them replace an existing file):**
+```
+sections/baller-belt-studio.liquid     The studio as a theme section. Everything is editable in Customize.
+templates/product.belt-studio.json     Product page: studio + your existing custom-belt FAQ (copied word for word) + related products
+snippets/bbc-cart-edit-link.liquid     "Edit design" link under a studio belt in the cart (only the cart line key goes in the URL)
+assets/baller-belt-studio.js / .css    The studio
+assets/bbc-orbit.js                    360° viewer (Three.js, MIT), loaded only when needed
+assets/bbc-shopify-cart.js             Adds to cart with Shopify's cart API and opens Prestige's own cart drawer
+assets/bbc-{navy,royal,carolina,red,black,white}.webp (+ -768 sizes), bbc-gold.webp
+```
+**Edited (3 small, marked "Baller Belt Co."):**
+- `snippets/line-item.liquid`: one line that shows the Edit design link (only for belts that have a studio design).
+- `snippets/product-card.liquid` and `snippets/product-card-horizontal.liquid`: quick buy is turned off for products that use the `belt-studio` template, because a belt needs a design first.
+
+**How the studio decides whether it can sell:**
+- It reads the product's **Size** option for the size buttons, and an **Embroidery** option with values `0`–`6` for pricing. The base price is the variant with Embroidery `0`.
+- If either option is missing, the studio still works as a designer, but Add to Cart explains that online checkout isn't set up yet and adds nothing.
+- It also refuses to add if a variant's price isn't base + $5 × spots, if the size is sold out, or if a thread has no supplier code. This way the customer never pays a different amount than the studio shows.
+- **Spots:** your FAQ lists 3 embroidery areas and the studio has 6. In Customize, "Turn off spots" hides any you don't offer (for example `opposite,backLeft,backRight`), and those spots can't be priced or ordered.
 
 ## 1. What is real, demo, or still needs integration
 
@@ -12,9 +42,11 @@ I had no Shopify theme, product export, store access or brand files — only `Ba
 | Hero-as-builder, 4 steps, fit, proof, reset with undo, refresh-safe draft | **Working** in the demo |
 | Team logo (PNG/JPEG check, decode, transparent-padding trim, replace/remove, 6 placements) | **Working**; file stays on the device (IndexedDB) |
 | Cart, checkout, team quote | **Simulated** (localStorage). Checkout is disabled |
-| Sizes, sizing method, policy text, variant IDs, thread/leather supplier codes | **Demo placeholders** |
-| Base belt price, ship window | **Unknown — not invented**. Shown as "Set in Shopify" / "To be confirmed" |
-| Enforced tier pricing, private artwork storage, revocable share links | **Need Shopify + an app/backend** (files in `shopify/`) |
+| Ship window (10–14 / 14–21 business days), no-cancellation policy, team sizes 26–36 | **From your store's FAQ and team page** (theme export) |
+| In your theme: sizes, base price and variants | **Read live** from the product's Size and Embroidery options |
+| Sizing method, thread/leather supplier codes, single-belt size range | **Still needed** (demo placeholders) |
+| Base belt price | **Unknown — not invented**. Comes from your Embroidery `0` variant once you create it |
+| Enforced tier pricing, private artwork storage, revocable share links | **Need Shopify + an app/backend** (`theme/` handles tier pricing in the browser; the server check is in `shopify/functions/`) |
 
 ## 2. Files
 
@@ -27,12 +59,13 @@ assets/bbc-orbit.js             Compiled 360° viewer — bundles Three.js (MIT 
 assets/bbc-store.js / .css      Storefront: routing, looks, simulated cart, team roster, sharing, analytics stub
 assets/renders/                 bbc-{navy,royal,carolina,red,black,white,gold}.webp (1536×1024) + 600/768 px sizes
 assets/fonts/                   Barlow Condensed 700/800 (SIL OFL), self-hosted
-shopify/sections/baller-belt-studio.liquid   Proposed OS 2.0 section (blocks per rendered leather, palettes, image pickers)
-shopify/templates/product.baller-belt.json   Proposed product template
-shopify/assets/bbc-shopify-cart.js           Cart adapter: real /cart/add.js + /cart/change.js, variant per (Size, Embroidery tier)
-shopify/snippets/bbc-cart-line-design.liquid Cart line: exact spelling + thread per spot + "Edit design" (key-only URL)
-shopify/functions/bbc-cart-validation/       Proposed server-side tier check (Shopify Function) — not deployed or tested
-tests/acceptance.js             Automated acceptance test (the brief's script) — see section 8
+theme/                          Your Prestige theme. Commit b2db274 is the untouched export; later commits add the studio (section 0)
+dist/baller-belt-co-theme-with-studio.zip   theme/ zipped, ready for Online Store → Themes → Add theme → Upload zip file
+shopify/functions/bbc-cart-validation/       Proposed server-side tier check (Shopify Function). Not deployed; unit-checked (tests/validation-function.js)
+tests/acceptance.js             Automated acceptance test for the demo (the brief's script). See section 8
+tests/render-theme-section.js   Renders the theme section with a sample product (liquidjs). See section 8
+tests/theme-integration.js      Runs the rendered section against a fake Shopify cart. See section 8
+tests/validation-function.js    Unit checks for the proposed server-side check
 docs/samples/                   Matched customer proof + maker work order, 48-image color proof, phone screenshot
 ```
 
@@ -110,27 +143,41 @@ Gold/silver names describe appearance only. Athletic Gold, Vegas Gold, Gold thre
 
 ## 5. Matched variant IDs
 
-None — I had no catalog. The demo uses `DEMO-TIER-0` … `DEMO-TIER-6` and `DEMO-STANDARD-{leather}-{finish}-{size}`.
-**Proposed Shopify model:** one custom-belt product with options **Size** × **Embroidery (0–6)**. Each variant price = verified base price + $5 × tier (12 sizes × 7 tiers = 84 variants). Leather, buckle finish, text, thread and logo travel as readable line item properties. If the store already uses an options app that charges for embroidery, reuse it instead and don't add tiers (avoid double charging).
+None yet. Your export holds theme files only, not products, so no real variant IDs are known. The studio reads them live from whichever product uses the `belt-studio` template.
+**Product to create (as a draft):** one product with options **Size** (26, 28, 30, 32, 34, 36, or your verified range) × **Embroidery** (`0`, `1`, … `6`). Each variant price = your base price + $5 × the Embroidery value (6 sizes × 7 = 42 variants). Set its theme template to `belt-studio`. Leather, buckle, text, thread and logo travel as readable line item properties, plus a hidden `_design` record used by Edit design and the server check.
 
 ## 6. Merchant inputs still needed before launch
 
-1. Which product actually receives orders (`custom-baller-belt`, `custom-colored-belts` or `custom-team-belts`), and the current theme.
+1. Whether the studio should replace Kickflip for single belts, or run beside it at first. (Right now Kickflip is untouched and the studio needs its own draft product.)
 2. Verified base price(s) and whether embroidery is charged through variants or an existing app.
-3. Real size range, sizing method and any between-sizes rule.
-4. Production estimate / ship window and the custom-order (returns) policy.
+3. The single-belt size range (team sizes are 26–36), how to measure, and any between-sizes rule.
+4. Confirm the FAQ's delivery times and no-cancellation policy still apply to studio belts (they're the defaults now).
 5. Supplier codes for every leather and thread you'll sell; physical samples to approve colors.
 6. Maker's embroidery limits: characters, fonts, max length per spot per size, hole and buckle clearances.
-7. Confirmation that inside embroidery and all six locations are actually offered (if not, change the headline).
-8. A private artwork upload path (existing app or small backend) before logo orders can be bought.
-9. Wordmark file, founders/materials/process facts, real reviews (none are shown).
+7. Which of the six spots you actually offer. Your FAQ says three (front, side, inner back). Turn the rest off in Customize → Turn off spots.
+8. A private artwork upload path before logo orders can be bought. Upload-Lift is on your store, but I couldn't confirm it offers private storage or an API the studio can call.
+9. Real reviews (the homepage testimonials look like sample text), and confirmation of the "pure leather from Italy" claim before the studio repeats it.
 10. Team pricing, if any (the demo routes teams to a quote file and invents no discount).
 
 ## 7. Unconfirmed details (concept-only)
 
 Hardware geometry and buckle size, hole pattern and count, tip shape, keeper construction, edge finish, the four "built the same" facts, all character limits, the athletic block font, team leather colors, every supplier code, and how well the generated team colors match real leather. **Don't promise exact color matching across screens or for unsampled materials.**
 
-## 8. Test results (tests/acceptance.js, Chromium headless — actual run)
+## 8. Test results (Chromium headless — actual runs)
+
+**Theme integration: 24 passed, 0 failed** (`tests/theme-integration.js`). The section was rendered from your theme's Liquid with a sample product (`tests/render-theme-section.js`) and run against a fake Shopify cart. It is not a real store, so Shopify's own Liquid engine, the real Prestige drawer and checkout were **not** tested.
+- Sizes come from the Size option, base price from the Embroidery `0` variant.
+- Size 32 + "24" on the tip adds the 32 / 1-spot variant. No price is sent from the browser. The maker sees "24 — thread (code)". Prestige is asked to re-render its cart drawer and receives the `cart:change` event that opens it.
+- Edit design reopens the saved belt, saves the change as one line (old line removed by key), and cleans up the URL.
+- A sold-out size, and a product without Size/Embroidery options, both show a message and add nothing.
+- Switched-off spots are hidden and can't reach the design or price. (This found a bug: they only hid after a refresh. Fixed.)
+- No script errors.
+
+**Server-side check: 14 passed, 0 failed** (`tests/validation-function.js`). It blocks a 1-spot price with 2 spots designed, hand-added text on a 0-spot belt, an embroidered belt without a design, changed spelling, over-length text, and logos without stored artwork.
+
+**Theme Check** (Shopify's linter) reports **0 problems in the added or edited files**. The 27 warnings it gives are all in the theme's original files.
+
+**Demo storefront (tests/acceptance.js):**
 
 **92 passed, 0 failed.** Covered:
 - Six spots entered in order (07, CG, 24, GRANT, CA, FOR DAD): camera target for each, totals +$5 → +$30, bar subtotal matches.
@@ -153,14 +200,12 @@ LCP **~2.5 s** (2524–2544 ms across runs), CLS **0**. Swatch tap → paint 12 
 
 ## 9. Preview on an unpublished Shopify theme, and roll back
 
-1. **Online Store → Themes →** on the live theme choose **… → Duplicate**. Rename the copy "BBC Studio – review". Never edit the live theme.
-2. On the copy: **… → Edit code**. Upload into **Assets**: `baller-belt-studio.js`, `baller-belt-studio.css`, `bbc-orbit.js`, `shopify/assets/bbc-shopify-cart.js`. Add `shopify/sections/baller-belt-studio.liquid` to **Sections**, `shopify/snippets/bbc-cart-line-design.liquid` to **Snippets**, and `shopify/templates/product.baller-belt.json` to **Templates**.
-3. **Content → Files:** upload the seven `bbc-*.webp` renders (template references `shopify://shop_images/bbc-*.webp`).
-4. Use a **draft/test product** (not a live one) with Size × Embroidery variants, and set its template to `product.baller-belt`.
-5. In the theme's cart item loop, add `{% render 'bbc-cart-line-design', item: item %}`.
-6. **Customize** the copy → open the test product → set palettes, thread codes, sizing, policy, ship window. Use **Preview** / share the preview link. Don't publish.
-7. Test with Shopify's test payments on a development store, or stop before payment.
-8. **Roll back:** delete the copy (or just never publish it). The live theme is untouched. Delete the test product and the uploaded files if wanted.
+1. **Online Store → Themes → Add theme → Upload zip file**, choose `dist/baller-belt-co-theme-with-studio.zip`. Shopify adds it as an **unpublished** theme. Your live theme keeps running.
+2. **Products → Add product:** create the belt from section 5 and leave it as a **Draft**. Under **Theme template**, choose `belt-studio`.
+3. On the uploaded theme, click **Customize**, open the draft product, and select the **Belt Studio** section. Fill in **Thread supplier codes** (Name|CODE, one per line; every thread you sell needs one), check sizes, ship window and policy, and turn off any spots you don't offer.
+4. Click the **eye/Preview** button and try it on your phone: build a belt, add to cart, open the cart drawer, click **Edit design**, and change it. Stop before paying, or use Shopify's test payments.
+5. **Don't publish** until you've approved it. Publishing later switches every visitor to this copy, so first check that the copy's other pages still match your live theme (theme settings changed after 19 Dec 2026 aren't in this zip).
+6. **Roll back:** delete the uploaded theme, or simply never publish it. Delete the draft product if you want. The live theme, Kickflip and Upload-Lift were never changed.
 
 ## 10. Render prompts for missing views (no image generator was available here)
 

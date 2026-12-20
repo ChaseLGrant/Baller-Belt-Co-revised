@@ -162,13 +162,16 @@
       const autoInk = () => current.dataset.dark === 'true' ? { name: 'Navy', hex: '#14223D' } : { name: 'Ivory', hex: '#FFF9E9' };
       const inkFor = k => overrides[k] || globalInk || autoInk();
       const keys = Object.keys(titles);
+      // Locations the maker doesn't offer (section setting). Off spots never show, count or export.
+      const off = new Set((this.dataset.disabledSpots || '').split(',').map(x => x.trim()).filter(k => k in titles));
+      if (off.has('tip')) this.setAttribute('data-tip-off', '');
       // File contents remain in memory (and on-device IndexedDB). Only assigned artwork participates in a design.
       const fileControl = get('.bbs-upload'), uploadBox = get('.bbs-logo-box'), logoError = get('.bbs-logo-error');
       const picked = new Set(), artStage = get('.bbs-artwork'), thumb = get('.bbs-logo-thumb');
       let artwork = null, readId = 0, logoPending = false;
       const spotButtons = keys.map(k => {
         const b = document.createElement('button');
-        b.type = 'button'; b.dataset.logoSpot = k; b.textContent = k === 'inside' ? 'Inside lining' : titles[k]; b.setAttribute('aria-pressed', 'false');
+        b.type = 'button'; b.dataset.logoSpot = k; b.textContent = k === 'inside' ? 'Inside lining' : titles[k]; b.setAttribute('aria-pressed', 'false'); b.hidden = off.has(k);
         get('.bbs-logo-zones').append(b); return b;
       });
       const placeArt = (ctx, img, x, y, w, h, rotation = 0) => {
@@ -217,10 +220,10 @@
         spotButtons.forEach(b => b.setAttribute('aria-pressed', String(picked.has(b.dataset.logoSpot))));
         for (const m of marks) {
           const used = picked.has(m.dataset.spot);
-          m.disabled = used; m.closest('label').hidden = used;
+          m.disabled = used || off.has(m.dataset.spot); m.closest('label').hidden = used || off.has(m.dataset.spot);
         }
         get('.bbs-locations').hidden = n === 6; get('.bbs-threads').hidden = n === 6;
-        for (const opt of scope.options) opt.disabled = picked.has(opt.value);
+        for (const opt of scope.options) { opt.disabled = picked.has(opt.value) || off.has(opt.value); opt.hidden = off.has(opt.value); }
         if (picked.has(scope.value)) scope.value = 'all';
         get('.bbs-thread-toggle > span').textContent = n ? 'Text thread' : 'Embroidery thread';
         get('.bbs-locations .bbs-label').firstChild.textContent = n ? 'Text & numbers ' : 'Embroidery ';
@@ -308,15 +311,15 @@
         clearArt(); draw(); changed('logo'); fileControl.focus({ preventScroll: true });
       });
       spotButtons.forEach(b => b.addEventListener('click', () => {
-        if (!artwork) return;
         const k = b.dataset.logoSpot;
+        if (!artwork || off.has(k)) return;
         if (picked.has(k)) picked.delete(k); else picked.add(k);
         updateArtControls(); draw(); view(k); changed('logo');
       }));
       this.getLogoFile = () => picked.size && artwork && !logoPending ? artwork.file : null;
       const clean = (k, v) => k === 'tip' ? v.replace(/[^0-9]/g, '').slice(0, 2) : v.replace(/\s+/g, ' ').trim();
       const data = () => {
-        const spots = Object.fromEntries(marks.map(i => [i.dataset.spot, picked.has(i.dataset.spot) ? '' : clean(i.dataset.spot, i.value)]));
+        const spots = Object.fromEntries(marks.map(i => [i.dataset.spot, picked.has(i.dataset.spot) || off.has(i.dataset.spot) ? '' : clean(i.dataset.spot, i.value)]));
         const active = keys.filter(k => spots[k]), logoSpots = keys.filter(k => picked.has(k));
         const count = active.length + logoSpots.length;
         const logo = logoSpots.length && artwork ? { ...artwork.meta } : null;
@@ -437,6 +440,7 @@
           try {
             orbit = window.BallerBeltOrbit.start(this, visualData(), k => {
               // Tapping the belt jumps to that spot's field.
+              if (off.has(k)) return;
               if (this.dataset.mode !== 'build') setMode('build');
               if (step !== 2) goStep(2);
               const m = marks.find(b => b.dataset.spot === k);
@@ -613,7 +617,7 @@
       const rows = () => {
         const d = data();
         return [['Leather', d.leather, null, '', 1], ['Buckle', d.finish === 'silver' ? 'Silver-tone' : 'Gold-tone', null, '', 1],
-          ...Object.entries(titles).map(([id, label]) => [label, picked.has(id) ? 'Team logo' : d.spots[id] || '—', id, d.spotTypes[id] !== 'empty' ? usd(unitCents) : '', 2]),
+          ...Object.entries(titles).filter(([id]) => !off.has(id)).map(([id, label]) => [label, picked.has(id) ? 'Team logo' : d.spots[id] || '—', id, d.spotTypes[id] !== 'empty' ? usd(unitCents) : '', 2]),
           ['Size', size || 'Not selected', null, '', 3],
           ['Thread', d.count ? d.thread : 'None', null, '', 2], ['Embroidery', usd(d.customizationCents), null, '', 0]];
       };
@@ -889,7 +893,7 @@
             let file = logoFile;
             if (!file && s.logoRef) { const rec = await artDB.get(s.logoRef); if (rec?.blob) file = new File([rec.blob], rec.name || 'Team logo', { type: rec.type }); }
             if (file && await acceptLogo(file, s.logoRef || undefined)) {
-              s.logoSpots.filter(k => keys.includes(k)).forEach(k => picked.add(k));
+              s.logoSpots.filter(k => keys.includes(k) && !off.has(k)).forEach(k => picked.add(k));
               if (!s.logoRef) artDB.put(artwork.ref, file);
             } else notices.push('Your team logo is not on this device. Upload it again to place it.');
           }
@@ -921,7 +925,7 @@
         ready: !logoPending && loading.hidden && this.dataset.ready === 'true'
       });
       this.reopen = ready;
-      apply(); draw(); setSize('', true); renderSteps(); syncAdd();
+      apply(); updateArtControls(); draw(); setSize('', true); renderSteps(); syncAdd();
       // Restore a saved draft (device only).
       let saved = null;
       if (persistKey) try { saved = JSON.parse(localStorage.getItem(persistKey) || 'null'); } catch (_) { }

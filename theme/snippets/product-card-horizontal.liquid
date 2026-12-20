@@ -26,7 +26,7 @@ Supported variables
       {%- render 'price-list', product: product, context: 'card' -%}
     </div>
 
-    {%- if product.available and show_quick_buy -%}
+    {%- if product.available and show_quick_buy and product.template_suffix != 'belt-studio' -%}{%- comment -%}Baller Belt Co.: studio belts need a design{%- endcomment -%}
       {%- if product.variants.size == 1 -%}
         {%- comment -%}With one variant, we can simply render a form for direct add{%- endcomment -%}
         {%- form 'product', product, is: 'product-form' -%}

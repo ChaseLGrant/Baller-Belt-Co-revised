@@ -1,0 +1,7 @@
+{%- comment -%}
+  Baller Belt Co. — "Edit design" link for belts built in the Belt Studio.
+  Only the cart line KEY goes in the URL, never the player's text. Rendered from snippets/line-item.liquid.
+{%- endcomment -%}
+{%- if line_item.properties['_design'] != blank -%}
+  <a class="link text-xs" href="{{ line_item.url | split: '?' | first }}?bbc_edit={{ line_item.key | url_encode }}">Edit design</a>
+{%- endif -%}

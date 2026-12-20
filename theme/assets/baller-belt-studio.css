@@ -1,0 +1,304 @@
+baller-belt-studio { --ink:#141414; --rule:#d9d1c4; --paper:#f6f1e8; --tan:#b98a5a; --ox:#6e1f1f; --sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif; --display:"Barlow Condensed","Oswald","Roboto Condensed","Arial Narrow","Helvetica Neue Condensed",Arial,sans-serif; display:grid; grid-template-columns:minmax(0,1.72fr) minmax(352px,1fr); max-width:1580px; margin:auto; color:var(--ink); background:var(--paper); font:16px/1.38 var(--sans); letter-spacing:0; }
+baller-belt-studio *,baller-belt-studio *::before,baller-belt-studio *::after{box-sizing:border-box}
+baller-belt-studio [hidden]{display:none!important}
+baller-belt-studio button,baller-belt-studio input{position:static;min-width:0;min-height:44px;appearance:none;background:none;letter-spacing:0;text-transform:none;font:inherit;color:inherit;margin:0;border:0;border-radius:0;box-shadow:none;padding:0}
+baller-belt-studio button{cursor:pointer;touch-action:manipulation}
+baller-belt-studio :focus-visible{outline:3px solid #1d69c7;outline-offset:2px}
+baller-belt-studio .bbs-visual{position:relative;align-self:center;width:100%;min-width:0}
+baller-belt-studio .bbs-stage{position:relative;overflow:hidden;width:100%;aspect-ratio:3/2;background:#eae4de;isolation:isolate}
+baller-belt-studio .bbs-plane{position:absolute;inset:0;transition:transform .46s cubic-bezier(.22,.61,.36,1);transform-origin:0 0}
+baller-belt-studio .bbs-render,baller-belt-studio .bbs-stitch{margin:0;position:absolute;display:block;inset:0;width:100%;height:100%;max-width:none;object-fit:contain;pointer-events:none}
+baller-belt-studio .bbs-stitch{color:#fff9e9}
+baller-belt-studio[data-thread="dark"] .bbs-stitch{color:#14223d}
+baller-belt-studio .bbs-number,baller-belt-studio .bbs-message{filter:drop-shadow(0px 1px .6px rgba(0,0,0,.62))}
+baller-belt-studio .bbs-message{font:800 49px var(--sans);letter-spacing:3px}
+baller-belt-studio .bbs-gold{display:none}
+baller-belt-studio[data-finish="gold"] .bbs-gold{display:inline}
+baller-belt-studio[data-view="buckle"] .bbs-plane{transform:translate(-11%,-62%) scale(1.91)}
+baller-belt-studio[data-view="number"] .bbs-plane{transform:translate(-128%,-91%) scale(2.28)}
+baller-belt-studio[data-view="inside"] .bbs-plane{transform:translate(-78%,-19%) scale(2.24)}
+baller-belt-studio .bbs-views{display:flex;justify-content:center;gap:clamp(12px,2vw,32px);margin:10px 0}
+baller-belt-studio .bbs-views button{font-size:14px;border-bottom:2px solid transparent;color:#575b62;font-weight:500}
+baller-belt-studio .bbs-views button[aria-pressed=true]{border-color:var(--ink);color:var(--ink);font-weight:bold}
+baller-belt-studio .bbs-loading{position:absolute;top:12px;left:12px;background:var(--paper);padding:6px 12px;font-size:13px}
+baller-belt-studio .bbs-panel{align-self:center;padding:clamp(24px,3.8vw,62px);min-width:0}
+baller-belt-studio .bbs-heading,baller-belt-studio .bbs-label,baller-belt-studio .bbs-action{display:flex;align-items:center;justify-content:space-between;gap:8px}
+baller-belt-studio .bbs-eyebrow{text-transform:uppercase;color:var(--ox);letter-spacing:.16em;font-size:12px;font-weight:bold}
+baller-belt-studio .bbs-reset,baller-belt-studio .bbs-save,baller-belt-studio .bbs-proof a{font-size:13px;text-decoration:underline;text-underline-offset:4px;color:inherit}
+baller-belt-studio h2{font:normal clamp(40px,3.6vw,66px)/1.02 var(--display);letter-spacing:-.05em;color:inherit;margin:4px 0 24px;text-transform:none}
+baller-belt-studio .bbs-group,baller-belt-studio .bbs-proof{border-top:1px solid var(--rule);padding:17px 0}
+baller-belt-studio .bbs-label,baller-belt-studio label{font:bold 15px/1.2 var(--sans);letter-spacing:0;color:inherit;display:block;margin:0}
+baller-belt-studio .bbs-label{display:flex}
+baller-belt-studio [data-leather]{font-weight:400;font-size:14px}
+baller-belt-studio .bbs-palette{display:flex;flex-wrap:wrap;gap:6px;margin:10px 0 -2px}
+baller-belt-studio .bbs-swatch{width:44px;height:44px;border-radius:50%;padding:4px;display:grid;place-items:stretch}
+baller-belt-studio .bbs-swatch::before{content:"";display:block;background:var(--dye);border:1px solid #0002;border-radius:50%}
+baller-belt-studio .bbs-swatch[aria-pressed=true]{box-shadow:inset 0 0 0 1.6px var(--ink)}
+baller-belt-studio .bbs-metals{display:flex;gap:10px;margin-top:12px}
+baller-belt-studio .bbs-metals button,baller-belt-studio input{background:transparent;border:1px solid #b7b9b8;border-radius:3px}
+baller-belt-studio .bbs-metals button{display:flex;align-items:center;justify-content:center;gap:10px;flex:1;font-size:14px}
+baller-belt-studio .bbs-metals button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 .5px var(--ink);background:#f3f2ee}
+baller-belt-studio .bbs-metals i{width:19px;height:19px;border-radius:50%;box-shadow:inset 0 0 0 1px #0002;background:linear-gradient(125deg,#797978,#fff 32%,#98999a 70%,#e4e4e5)}
+baller-belt-studio [data-metal=gold] i{background:linear-gradient(125deg,#996a1d,#fff4b8 32%,#c79639 70%,#ffe397)}
+baller-belt-studio .bbs-fields{display:grid;grid-template-columns: minmax(68px, .4fr) 1fr;gap:12px;padding-bottom:22px}
+baller-belt-studio input{display:block;width:100%;margin-top:10px;font:normal 16px var(--sans);padding:10px 12px}
+baller-belt-studio input::placeholder{opacity:1;color:#71747b}
+baller-belt-studio .bbs-action{width:100%;font-size:16px;font-weight:bold;min-height:54px;padding:12px 22px;border-radius:3px;background:var(--ink);color:white}
+baller-belt-studio .bbs-action:hover{background:#27384f}
+baller-belt-studio .bbs-action span{font:normal 24px/1 var(--sans)}
+baller-belt-studio .bbs-note,baller-belt-studio small{display:block;margin:14px 0 0;color:#62656a;font-size:13px;line-height:1.5}
+baller-belt-studio .bbs-png{background:transparent;color:var(--ink);border:1px solid var(--ink);margin:12px 0}
+baller-belt-studio .bbs-png:hover{background:#efeeeb}
+baller-belt-studio .bbs-consent{display:flex;gap:10px;align-items:center;min-height:44px;margin-top:10px;font-size:14px;font-weight:400}
+baller-belt-studio input.bbs-private{appearance:auto;min-height:18px;width:18px;height:18px;margin:0;padding:0;accent-color:#151e2b}
+baller-belt-studio .bbs-error{color:#892419}
+baller-belt-studio dl{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:24px 0;font-size:15px}
+baller-belt-studio dd{margin:0;text-align:right;font-weight:bold;overflow-wrap:anywhere;white-space:pre-wrap}
+baller-belt-studio .bbs-proof a,baller-belt-studio .bbs-save{display:block;margin:6px auto;text-align:center}
+@media(max-width:950px){
+ baller-belt-studio{display:block;max-width:750px}
+ baller-belt-studio .bbs-panel{padding:0 5% 26px}
+ baller-belt-studio h2{font-size:38px;margin:0 0 16px}
+ baller-belt-studio .bbs-group{padding:13px 0}
+ baller-belt-studio .bbs-views{margin:0;gap:6vw}
+ baller-belt-studio .bbs-views button{font-size:13px}
+ baller-belt-studio .bbs-visual{background:var(--paper);border-bottom:1px solid var(--rule);z-index:1}
+ baller-belt-studio .bbs-palette{gap:clamp(0px,1vw,7px);margin-top:6px}
+ baller-belt-studio .bbs-metals,baller-belt-studio input{margin-top:8px}
+}
+@media(max-width:600px) and (min-height:620px){baller-belt-studio .bbs-visual{position:sticky;top:0}}
+@media(prefers-reduced-motion:reduce){baller-belt-studio .bbs-plane{transition:none}}
+baller-belt-studio .bbs-orbit,baller-belt-studio .bbs-flat{position:absolute;inset:0;background:radial-gradient(ellipse at 50% 42%,#fffdf8,#ede6e0 72%,#e7dfd9)}
+baller-belt-studio .bbs-orbit canvas,baller-belt-studio .bbs-flat canvas{display:block;width:100%;height:100%}
+baller-belt-studio .bbs-3d{cursor:grab;touch-action:pan-y;user-select:none}
+baller-belt-studio .bbs-3d:active{cursor:grabbing}
+baller-belt-studio .bbs-view-label,baller-belt-studio .bbs-drag{pointer-events:none;position:absolute;top:20px;left:4%;font:bold 12px var(--sans);letter-spacing:.077em;text-transform:uppercase}
+baller-belt-studio .bbs-drag{left:auto;right:4%;font-weight:400;text-transform:none;letter-spacing:.01em;font-size:13px}
+baller-belt-studio .bbs-spin{display:flex;position:absolute;bottom:3%;left:50%;transform:translateX(-50%);background:#fcfbf8ed;border-radius:4px;box-shadow:0 1px 8px #30221712}
+baller-belt-studio .bbs-spin button{height:44px;width:48px;font-size:20px;font-weight:400;line-height:1}
+baller-belt-studio .bbs-spin [data-turn="home"]{font-size:14px;font-weight:bold}
+baller-belt-studio .bbs-spin button:hover{background:#edeae5}
+baller-belt-studio .bbs-fields{display:grid;grid-template-columns: repeat(2,minmax(0,1fr));gap:12px;margin-top:14px;padding-bottom:0}
+baller-belt-studio .bbs-fields label{position:relative;font-size:13px;line-height:18px;font-weight:500}
+baller-belt-studio .bbs-fields label.is-filled:after{content:"✓";color:#27654a;position:absolute;right:1px;top:0;font-weight:bold}
+baller-belt-studio .bbs-fields input{margin-top:5px;line-height:1.2;padding:10px;font-size:16px;font-weight:500}
+baller-belt-studio .bbs-fields input::placeholder{font-weight:400;color:#76787e}
+baller-belt-studio .bbs-fields .is-filled input{background:#f1f3f2;border-color:#839a90}
+baller-belt-studio .bbs-fields input:focus{border-color:#192843;background:white;outline:1px solid var(--ink);outline-offset:0}
+baller-belt-studio .bbs-fields label:focus-within{font-weight:700}
+baller-belt-studio .bbs-charge{display:flex;align-items:center;justify-content:space-between;border-top:1px solid var(--rule);padding:14px 0;font-size:14px;font-variant-numeric:tabular-nums}
+baller-belt-studio .bbs-charge strong{font-size:19px}
+baller-belt-studio .bbs-locations .bbs-label span{font-size:14px;font-weight:500;color:var(--ox)}
+baller-belt-studio .bbs-panel{padding:16px clamp(20px,3.2vw,50px) 24px}
+baller-belt-studio .bbs-group{padding:14px 0}
+baller-belt-studio .bbs-alt{margin:0;padding:0 12px;text-align:center;font-size:13px}
+baller-belt-studio .bbs-views{justify-content:space-evenly;gap:2px}
+baller-belt-studio .bbs-views button{min-width:44px}
+baller-belt-studio .bbs-views [data-angle=all]{font-weight:bold}
+baller-belt-studio .bbs-proof dl{grid-template-columns:minmax(100px,1fr) minmax(0,1.4fr);gap:10px 4px}
+baller-belt-studio .bbs-proof dt:last-of-type,baller-belt-studio .bbs-proof dd:last-of-type{font-weight:700;border-top:1px solid var(--rule);padding-top:14px}
+baller-belt-studio .bbs-proof dd span{font-size:12px;color:var(--ox);font-weight:500;display:inline-block;margin-left:8px}
+baller-belt-studio .bbs-proof dt button{min-height:24px;text-decoration:underline;text-underline-offset:3px;text-align:left;font-size:14px}
+@media(min-width:951px){
+ baller-belt-studio .bbs-visual{align-self:start;position:sticky;top:max(12px,calc(50vh - 22vw));margin-top:32px}
+ baller-belt-studio h2{margin-bottom:18px}
+}
+@media(max-width:950px){
+ baller-belt-studio .bbs-panel{padding:0 5% 24px}
+ baller-belt-studio .bbs-group{padding:11px 0}
+ baller-belt-studio .bbs-fields{gap:10px 12px;margin-top:10px}
+ baller-belt-studio .bbs-view-label,baller-belt-studio .bbs-drag{top:13px;font-size:11px}
+ baller-belt-studio .bbs-views button{font-size:13px}
+ baller-belt-studio .bbs-spin{bottom:2%}
+ baller-belt-studio .bbs-spin button{width:44px}
+ baller-belt-studio .bbs-panel input{scroll-margin-top:min(85vw,350px);scroll-margin-bottom:80px}
+}
+@media(max-width:600px) and (max-height:619px){baller-belt-studio .bbs-visual{position:sticky;top:0}baller-belt-studio .bbs-stage{width:min(100%,65vh);margin:auto}}
+baller-belt-studio .bbs-view-label,baller-belt-studio .bbs-drag{background:rgba(253,251,247,.94);border-radius:3px;padding:6px 9px;top:4%;left:3%;line-height:16px}
+baller-belt-studio .bbs-drag{left:auto;right:3%}
+baller-belt-studio .bbs-proof dd{overflow-wrap:anywhere}
+@media(max-width:380px){baller-belt-studio .bbs-view-label,baller-belt-studio .bbs-drag{padding:4px;font-size:10px;letter-spacing:.02em}}
+baller-belt-studio .bbs-panel{container-type:inline-size}
+baller-belt-studio .bbs-panel .bbs-group{padding:12px 0}
+baller-belt-studio .bbs-panel .bbs-threads{padding:4px 0}
+baller-belt-studio .bbs-palette,baller-belt-studio .bbs-thread-palette{display:grid;grid-template-columns:repeat(8,1fr);gap:0;justify-items:center;align-items:center;margin:9px 0 0}
+baller-belt-studio .bbs-swatch,baller-belt-studio .bbs-spool{width:44px;height:44px;border-radius:50%;padding:5px;display:grid;place-items:stretch;position:relative}
+baller-belt-studio .bbs-swatch::before,baller-belt-studio .bbs-spool::before{content:"";display:block;background:var(--dye);border:1px solid #0002;border-radius:50%;transition:transform .15s}
+baller-belt-studio .bbs-spool::before{background:repeating-linear-gradient(126deg,#ffffff28 0 1px,#0000000c 1px 2px,transparent 2px 4px),var(--dye)}
+baller-belt-studio .bbs-spool[aria-pressed=true]{box-shadow:inset 0 0 0 1.6px var(--ink)}
+baller-belt-studio .bbs-spool:hover::before,baller-belt-studio .bbs-swatch:hover::before{transform:scale(1.08)}
+baller-belt-studio .bbs-thread-toggle,baller-belt-studio .bbs-thread-tools,baller-belt-studio .bbs-summary{display:flex;align-items:center;justify-content:space-between;gap:8px}
+baller-belt-studio .bbs-thread-toggle{font-size:15px;width:100%;font-weight:700;text-align:left}
+baller-belt-studio .bbs-summary{text-align:right;font-size:14px;font-weight:400;padding-right:5px;line-height:1.2}
+baller-belt-studio .bbs-dot{display:inline-block;width:17px;min-width:17px;height:17px;border:1px solid #16223733;border-radius:50%;vertical-align:middle}
+baller-belt-studio .bbs-chevron{display:block;min-width:8px;height:8px;margin:-4px 0 0 4px;border:solid var(--ink);border-width:0 1.7px 1.7px 0;transform:rotate(45deg)}
+baller-belt-studio [aria-expanded=true] .bbs-chevron{transform:rotate(225deg);margin-top:4px}
+baller-belt-studio .bbs-thread-tools{gap:8px;margin:4px 0 6px}
+baller-belt-studio .bbs-scope,baller-belt-studio .bbs-auto{background:transparent;font:500 15px var(--sans);color:var(--ink);border:1px solid #b7b9b8;border-radius:3px;padding:0 10px;height:44px}
+baller-belt-studio .bbs-scope{cursor:pointer;min-width:0;flex:1;appearance:auto;font-size:16px}
+baller-belt-studio .bbs-auto{min-width:64px;font-size:14px}
+baller-belt-studio .bbs-auto[aria-pressed=true]{color:var(--paper);background:var(--ink);border-color:var(--ink)}
+baller-belt-studio .bbs-sample{display:flex;align-items:center;justify-content:center;font:bold 23px/1 var(--sans);width:58px;height:44px;box-shadow:inset 0 0 8px #0002;border-radius:3px;text-shadow:0 1px 1px #0005}
+baller-belt-studio .bbs-thread-help,baller-belt-studio .bbs-contrast{font:13px/1.4 var(--sans);margin:6px 0 9px;color:#55595e}
+baller-belt-studio .bbs-contrast{color:var(--ox)}
+baller-belt-studio .bbs-fields label.bbs-marked:after{position:absolute;content:"";border-radius:50%;width:13px;height:13px;box-shadow:0 0 0 1px #08152938;top:2px;right:2px;background:var(--mark)}
+baller-belt-studio .bbs-proof dd small{margin:3px 0 0;font-size:12px;font-weight:400;color:#494f5b}
+baller-belt-studio .bbs-proof dd small .bbs-dot{margin-right:6px;width:12px;min-width:12px;height:12px;vertical-align:-1px}
+baller-belt-studio .bbs-scope,baller-belt-studio .bbs-swatch,baller-belt-studio .bbs-spool,baller-belt-studio .bbs-thread-toggle{scroll-margin-top:12px}
+@media (max-width:600px){baller-belt-studio .bbs-scope,baller-belt-studio .bbs-swatch,baller-belt-studio .bbs-spool,baller-belt-studio .bbs-thread-toggle{scroll-margin-top:calc(67vw + 50px)}}
+@container (max-width:351px){
+ baller-belt-studio .bbs-palette,baller-belt-studio .bbs-thread-palette{grid-template-columns:repeat(6,1fr)}
+ baller-belt-studio .bbs-summary{font-size:13px;gap:6px}
+ baller-belt-studio .bbs-thread-toggle{font-size:14px}
+}
+baller-belt-studio .bbs-artwork{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+baller-belt-studio .bbs-logo-top,baller-belt-studio .bbs-logo-file,baller-belt-studio .bbs-logo-choose{display:flex;align-items:center;justify-content:space-between;gap:10px}
+baller-belt-studio .bbs-logo-types,baller-belt-studio .bbs-logo-info,baller-belt-studio .bbs-logo-hint,baller-belt-studio .bbs-logo-file span,baller-belt-studio .bbs-logo-error,baller-belt-studio .bbs-logo-status{display:block;margin:4px 0 0;font:normal 13px/1.35 var(--sans);color:#585e67}
+baller-belt-studio .bbs-logo-info{font-size:12px;margin-top:7px}
+baller-belt-studio .bbs-logo-error{color:#932820;margin-top:9px}
+baller-belt-studio .bbs-logo-choose{position:relative;overflow:hidden;border:1px solid #84878a;border-radius:3px;padding:0 14px;justify-content:center;font-size:14px;font-weight:600;min-height:44px;cursor:pointer;gap:7px}
+baller-belt-studio .bbs-logo-choose:hover,baller-belt-studio .bbs-logo-zones button:hover{border-color:var(--ink)}
+baller-belt-studio .bbs-logo-choose:focus-within{outline:3px solid #1d69c7;outline-offset:2px}
+baller-belt-studio input.bbs-upload{position:absolute;inset:0;width:100%;height:100%;margin:0;padding:0;opacity:0;cursor:pointer;font-size:16px}
+baller-belt-studio .bbs-logo-file{justify-content:flex-start;margin-top:10px;border-radius:4px;background:#f1f0ec;padding:8px 12px 8px 8px}
+baller-belt-studio .bbs-logo-file > div{min-width:0;flex:1}
+baller-belt-studio .bbs-logo-name{display:block;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;font-size:14px}
+baller-belt-studio .bbs-logo-file span{font-size:12px;margin-top:2px}
+baller-belt-studio .bbs-logo-thumb,baller-belt-studio .bbs-review-logo{width:48px;height:48px;flex:none;border:1px solid #1722362a;background:var(--logo-leather,#e7e6e2);border-radius:3px}
+baller-belt-studio .bbs-logo-remove{font-size:13px;color:#80261f;text-decoration:underline;text-underline-offset:3px}
+baller-belt-studio .bbs-logo-head{margin-top:14px}
+baller-belt-studio .bbs-logo-head span{color:var(--ox);font-weight:500;font-size:14px}
+baller-belt-studio .bbs-logo-zones{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:7px 10px;margin-top:12px}
+baller-belt-studio .bbs-logo-zones button{position:relative;display:flex;align-items:center;justify-content:flex-start;text-align:left;line-height:1.2;font-size:14px;font-weight:500;border:1px solid #b7b9b8;border-radius:3px;gap:8px;padding:6px 10px;min-height:44px}
+baller-belt-studio .bbs-logo-zones button:before{content:'';width:16px;height:16px;flex:none;border:1px solid #9a9a98;border-radius:3px;display:grid;place-content:center}
+baller-belt-studio .bbs-logo-zones button[aria-pressed=true]{border-color:var(--ink);background:var(--ink);color:white}
+baller-belt-studio .bbs-logo-zones button[aria-pressed=true]:before{content:'✓';font-weight:700;color:var(--ink);background:white;border-color:white;font-size:13px}
+baller-belt-studio .bbs-logo-status{margin-top:9px;font-weight:500;color:var(--ink)}
+baller-belt-studio .bbs-review-logo{display:inline-block;width:30px;height:30px;margin:0 6px 0 0;vertical-align:middle}
+baller-belt-studio .bbs-proof dd.bbs-has-art{font-weight:500;font-size:13px}
+baller-belt-studio .bbs-logo-zones button,baller-belt-studio .bbs-logo-choose{scroll-margin-top:min(85vw,350px)}
+@container (max-width:340px){baller-belt-studio .bbs-logo-zones button{font-size:13px;padding:6px;gap:5px}}
+
+/* ===================== Baller Belt Co. extensions ===================== */
+baller-belt-studio{max-width:none;background:var(--paper);grid-template-columns:minmax(0,1.9fr) minmax(360px,1fr)}
+baller-belt-studio .bbs-stage{background:#eae4de}
+baller-belt-studio h1,baller-belt-studio h2.bbs-step-title{font-family:var(--display);font-stretch:condensed;font-weight:800;text-transform:uppercase;letter-spacing:-.01em;line-height:.95;margin:0}
+baller-belt-studio h1{font-size:clamp(34px,3.9vw,60px);margin:2px 0 14px}
+baller-belt-studio h2.bbs-step-title{font-size:clamp(26px,2.2vw,34px);font-variant-numeric:tabular-nums}
+baller-belt-studio .bbs-category{font:700 12px/1 var(--sans);letter-spacing:.16em;text-transform:uppercase;color:var(--ox);margin:0 0 10px}
+baller-belt-studio .bbs-muted{font-weight:400;font-size:13px;color:#6b665e}
+baller-belt-studio .bbs-flag{display:inline-block;font:600 11px/1.3 var(--sans);letter-spacing:.04em;text-transform:uppercase;color:#7a5a32;background:#efe3cf;border-radius:2px;padding:3px 6px}
+baller-belt-studio .bbs-small{font-size:13px;line-height:1.45;color:#5d5a54;margin:8px 0 0}
+baller-belt-studio .bbs-action{background:var(--ink);border-radius:2px;letter-spacing:.02em}
+baller-belt-studio .bbs-action:hover{background:#2b2b2b}
+baller-belt-studio .bbs-action:disabled{background:#a9a49b;cursor:not-allowed}
+baller-belt-studio [data-busy]{opacity:.6;pointer-events:none}
+baller-belt-studio .bbs-swatch[disabled]{opacity:.3;cursor:not-allowed}
+/* Hero vs build mode */
+baller-belt-studio[data-mode=hero] .bbs-steps,baller-belt-studio[data-mode=hero] .bbs-heading,baller-belt-studio[data-mode=hero] .bbs-bar,
+baller-belt-studio[data-mode=hero] .bbs-metal-group,baller-belt-studio[data-mode=hero] .bbs-details{display:none}
+baller-belt-studio[data-mode=build] .bbs-hero,baller-belt-studio[data-mode=build] .bbs-hero-cta,baller-belt-studio[data-mode=build] .bbs-hero-number{display:none}
+baller-belt-studio[data-mode=hero] .bbs-step[data-step="1"] .bbs-group{border-top:0;padding-top:0}
+baller-belt-studio[data-mode=hero]:not([data-all-colors]) .bbs-swatch[data-team=true]{display:none}
+baller-belt-studio[data-mode=build] .bbs-more-colors{display:none}
+baller-belt-studio[data-mode=build] .bbs-swatch[data-team=true]{display:grid}
+baller-belt-studio .bbs-more-colors{min-height:44px;font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;margin-top:2px}
+baller-belt-studio .bbs-hero-number{display:grid;grid-template-columns:1fr auto;gap:14px;align-items:end;border-top:1px solid var(--rule);padding:12px 0}
+baller-belt-studio .bbs-hero-number label{font-size:14px}
+baller-belt-studio .bbs-hero-number input{font:700 22px/1 var(--display);letter-spacing:.06em;margin-top:6px;max-width:140px;font-variant-numeric:tabular-nums}
+baller-belt-studio .bbs-hero-sum{text-align:right;font-size:13px;color:#5d5a54;padding-bottom:10px}
+baller-belt-studio .bbs-hero-sum b{display:block;font:800 26px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+baller-belt-studio .bbs-hero-cta{display:grid;grid-template-columns:1fr auto;align-items:center;gap:6px 18px;border-top:1px solid var(--rule);padding-top:14px}
+baller-belt-studio .bbs-team-link{font-weight:700;font-size:15px;color:var(--ink);text-underline-offset:4px;min-height:44px;display:flex;align-items:center}
+baller-belt-studio .bbs-start-meta{grid-column:1/-1;margin:0;font-size:13px;color:#5d5a54}
+/* Steps nav */
+baller-belt-studio .bbs-steps{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin:0 0 12px;border-bottom:1px solid var(--rule)}
+baller-belt-studio .bbs-steps button{font:600 13px/1.1 var(--sans);text-align:left;padding:8px 2px 10px;border-bottom:3px solid transparent;color:#6b665e;display:flex;flex-direction:column;gap:2px;align-items:flex-start;justify-content:flex-end}
+baller-belt-studio .bbs-steps button b{font:800 15px/1 var(--display);letter-spacing:.04em;font-variant-numeric:tabular-nums}
+baller-belt-studio .bbs-steps button[aria-current=step]{color:var(--ink);border-color:var(--ink)}
+baller-belt-studio .bbs-steps button.is-done b::after{content:" ✓";color:#2f6b4c}
+baller-belt-studio .bbs-steps button:disabled{opacity:.45;cursor:default}
+baller-belt-studio .bbs-heading{margin-bottom:6px}
+/* Details list */
+baller-belt-studio .bbs-details ul{margin:8px 0 0;padding:0;list-style:none;display:grid;grid-template-columns:1fr 1fr;gap:6px 14px;font-size:14px}
+baller-belt-studio .bbs-details li::before{content:"";display:inline-block;width:6px;height:6px;background:var(--tan);margin-right:8px;vertical-align:2px}
+baller-belt-studio .bbs-label .bbs-flag{font-size:10px}
+/* Fields */
+baller-belt-studio .bbs-fields .bbs-wide{grid-column:1/-1}
+baller-belt-studio .bbs-inside-field em{font-style:normal;font-weight:400;color:var(--ox);margin-left:6px}
+baller-belt-studio .bbs-field-hint{grid-column:1/-1;margin:8px 0 0;font-size:13px;color:var(--ox)}
+baller-belt-studio .bbs-thread-note{font-size:12px;color:#6b665e;margin:0 0 8px}
+baller-belt-studio input.bbs-confirm,baller-belt-studio input[data-send-private]{appearance:auto;min-height:20px;width:20px;height:20px;margin:0;padding:0;accent-color:var(--ink);flex:none}
+/* Fit */
+baller-belt-studio .bbs-sizes{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;margin-top:10px}
+baller-belt-studio .bbs-size{border:1px solid #b9b2a6;border-radius:2px;font:700 17px/1 var(--display);font-variant-numeric:tabular-nums}
+baller-belt-studio .bbs-size[aria-pressed=true]{background:var(--ink);color:var(--paper);border-color:var(--ink)}
+baller-belt-studio .bbs-size-error{color:var(--ox);font-size:14px;margin:8px 0 0}
+baller-belt-studio .bbs-measure svg{width:100%;max-width:340px;display:block;margin:4px auto}
+/* Proof */
+baller-belt-studio .bbs-proof{border-top:0;padding-top:0}
+baller-belt-studio .bbs-proof-plan{width:100%;height:auto;aspect-ratio:3/2;border:1px solid var(--rule);margin-top:10px;background:#fcfaf6}
+baller-belt-studio .bbs-proof dl{margin:14px 0}
+baller-belt-studio .bbs-proof dt{font-size:14px;display:flex;flex-wrap:wrap;gap:2px 8px;align-items:center}
+baller-belt-studio .bbs-proof dt:last-of-type,baller-belt-studio .bbs-proof dd:last-of-type{border-top:0;padding-top:0}
+baller-belt-studio .bbs-edit-row,baller-belt-studio .bbs-show-row{min-height:28px!important;font-size:12px;text-decoration:underline;text-underline-offset:3px;color:var(--ox);font-weight:600}
+baller-belt-studio .bbs-show-row{color:#5d5a54}
+baller-belt-studio .bbs-charges{border-top:1px solid var(--rule);padding-top:10px;font-size:14px;font-variant-numeric:tabular-nums}
+baller-belt-studio .bbs-charges div{display:flex;justify-content:space-between;padding:3px 0}
+baller-belt-studio .bbs-charges .is-total{border-top:1px solid var(--rule);margin-top:6px;padding-top:9px;font-weight:700;font-size:16px}
+baller-belt-studio .bbs-policy{margin:8px 0;font-size:13px}
+baller-belt-studio .bbs-policy summary{min-height:44px;display:flex;align-items:center;cursor:pointer;font-weight:600}
+baller-belt-studio .bbs-confirm-label{display:flex;gap:10px;align-items:flex-start;font-weight:500;font-size:14px;line-height:1.4;margin:12px 0;padding:12px;background:#efe8dc;border-radius:2px}
+baller-belt-studio .bbs-added{color:#2f6b4c;font-weight:600;margin:8px 0 0}
+baller-belt-studio .bbs-proof-tools{display:grid;gap:4px;margin-top:10px}
+baller-belt-studio .bbs-proof-tools .bbs-png{margin:6px 0}
+baller-belt-studio .bbs-sendbuild,baller-belt-studio .bbs-teamlink{font-size:14px;font-weight:600;text-decoration:underline;text-underline-offset:4px;min-height:44px;display:flex;align-items:center;justify-content:center;color:var(--ink)}
+/* Bottom action bar: Back · subtotal · Next, in thumb reach */
+baller-belt-studio .bbs-bar{position:sticky;bottom:0;z-index:5;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;background:var(--paper);border-top:1px solid var(--rule);padding:10px 0 calc(10px + env(safe-area-inset-bottom));margin-top:8px}
+baller-belt-studio .bbs-back{font-weight:600;font-size:14px;padding:0 6px}
+baller-belt-studio .bbs-bar-sum{display:flex;flex-direction:column;align-items:flex-end;font-size:12px;color:#5d5a54;line-height:1.2}
+baller-belt-studio .bbs-bar-sum strong{font:800 22px/1 var(--display);color:var(--ink);font-variant-numeric:tabular-nums}
+baller-belt-studio .bbs-bar .bbs-next{width:auto;min-height:48px;padding:10px 16px;font-size:15px}
+baller-belt-studio[data-step="4"] .bbs-bar{grid-template-columns:auto 1fr}
+baller-belt-studio .bbs-charge{display:none}
+baller-belt-studio .bbs-toast{position:fixed;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:50;background:var(--ink);color:var(--paper);padding:8px 8px 8px 16px;border-radius:3px;display:flex;align-items:center;gap:12px;font-size:14px;box-shadow:0 6px 20px #0003}
+baller-belt-studio .bbs-undo{color:#f3d9a8;font-weight:700;text-decoration:underline;padding:0 10px}
+baller-belt-studio .bbs-view-label,baller-belt-studio .bbs-drag{font-family:var(--sans)}
+baller-belt-studio .bbs-views button[aria-pressed=true]{border-color:var(--ox)}
+@media(min-width:951px){
+ baller-belt-studio .bbs-panel{max-height:calc(100vh - 92px);overflow:auto;position:sticky;top:60px;align-self:start;padding-bottom:0}
+ baller-belt-studio .bbs-visual{top:72px;margin-top:20px}
+ baller-belt-studio[data-mode=hero] .bbs-panel{align-self:center;max-height:none;position:static}
+}
+@media(max-width:950px){
+ baller-belt-studio{max-width:none}
+ baller-belt-studio h1{font-size:clamp(32px,9.4vw,50px);margin:2px 0 8px}
+ baller-belt-studio[data-mode=hero] .bbs-views{display:none}
+ baller-belt-studio[data-mode=hero] .bbs-group{padding:6px 0}
+ baller-belt-studio[data-mode=hero] .bbs-hero-number{padding:8px 0}
+ baller-belt-studio[data-mode=hero] .bbs-hero-cta{padding-top:10px}
+ baller-belt-studio .bbs-panel{padding:12px 5% 0}
+ baller-belt-studio[data-mode=hero] .bbs-panel{padding-bottom:18px}
+ baller-belt-studio .bbs-visual{position:sticky;top:0}
+}
+@media(max-width:600px){
+ baller-belt-studio[data-mode=hero] .bbs-visual{position:relative}
+ baller-belt-studio .bbs-views button{font-size:12px}
+ baller-belt-studio .bbs-sizes{grid-template-columns:repeat(4,1fr)}
+ baller-belt-studio .bbs-details ul{grid-template-columns:1fr}
+ baller-belt-studio .bbs-steps button{font-size:11.5px}
+}
+/* Short phones / keyboard open: shrink the pinned stage so the edited field stays visible with the part */
+@media(max-width:950px) and (max-height:700px){baller-belt-studio[data-mode=build] .bbs-stage{width:min(100%,52vh);margin:auto}}
+@media(max-width:950px) and (max-height:520px){baller-belt-studio[data-mode=build] .bbs-stage{width:min(100%,40vh)}baller-belt-studio .bbs-views{display:none}}
+@media(prefers-reduced-motion:reduce){baller-belt-studio *{transition:none!important;animation:none!important}}
+baller-belt-studio .bbs-reset{min-width:44px;min-height:44px;padding:0 4px}
+@media(min-width:601px) and (max-width:950px){baller-belt-studio[data-mode=hero] .bbs-stage{width:min(100%,58vh);margin:auto}}
+@media(max-width:600px) and (max-height:720px){
+ baller-belt-studio[data-mode=hero] .bbs-stage{width:min(100%,46vh);margin:auto}
+ baller-belt-studio[data-mode=hero] h1{font-size:30px}
+ baller-belt-studio[data-mode=hero] .bbs-category{margin-bottom:6px}
+ baller-belt-studio[data-mode=hero] .bbs-panel{padding-top:8px}
+ baller-belt-studio[data-mode=hero] .bbs-more-colors{min-height:36px}
+}
+baller-belt-studio[data-tip-off] .bbs-hero-number{display:none}

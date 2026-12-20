@@ -1,62 +1,100 @@
 {%- comment -%}
-  Baller Belt Co. — Belt Studio section (Online Store 2.0).
-  PROPOSED FILE — not yet integrated with the live theme. Preview on an UNPUBLISHED theme only.
-  Requires: assets/baller-belt-studio.js, assets/baller-belt-studio.css, assets/bbc-orbit.js (Three.js, MIT), assets/bbc-shopify-cart.js
-  Product model (VERIFY with merchant): options "Size" and "Embroidery" (values 0–6). Each variant price = base belt price + $5 × spots.
-  The section adds to cart by choosing the variant for (size, spot count) and sending readable line item properties.
+  Baller Belt Co. — Belt Studio section for Prestige 8.3.0.
+  Added in an UNPUBLISHED copy of the theme. Does not touch Kickflip (*.mczr.liquid) or Upload-Lift.
+  Assets: baller-belt-studio.js/.css, bbc-orbit.js (Three.js, MIT), bbc-shopify-cart.js, bbc-*.webp renders.
+  Purchase requires a product with options "Size" and "Embroidery" (0–6), each variant priced base + $5 × spots.
+  Without that, the studio still previews but "Add to cart" explains the missing setup and adds nothing.
 {%- endcomment -%}
 {%- liquid
+  assign bbc_product = section.settings.product | default: product
   assign bbc_first_image = nil
-  assign bbc_first_name = ''
+  assign bbc_first_asset = 'bbc-navy.webp'
+  assign bbc_first_name = 'Navy Blue'
   for block in section.blocks
-    if block.type == 'leather' and block.settings.render
-      assign bbc_first_image = block.settings.render
+    if block.type == 'leather'
       assign bbc_first_name = block.settings.name
+      if block.settings.render
+        assign bbc_first_image = block.settings.render
+      elsif block.settings.asset_name != blank
+        assign bbc_first_asset = block.settings.asset_name
+      endif
       break
     endif
   endfor
-  assign bbc_sizes = ''
-  assign size_option = product.options_with_values | where: 'name', 'Size' | first
-  if size_option
-    assign bbc_sizes = size_option.values
-  else
-    assign bbc_sizes = section.settings.fallback_sizes | split: ','
+  assign bbc_alt = bbc_first_name | append: ' leather baseball belt with silver-tone buckle and one leather keeper'
+
+  assign bbc_gold = ''
+  if section.settings.gold_reference
+    assign bbc_gold = section.settings.gold_reference | image_url: width: 1536
+  elsif section.settings.gold_asset != blank
+    assign bbc_gold = section.settings.gold_asset | asset_url
   endif
+  assign bbc_team_source = ''
+  if section.settings.team_source
+    assign bbc_team_source = section.settings.team_source | image_url: width: 1536
+  elsif section.settings.team_asset != blank
+    assign bbc_team_source = section.settings.team_asset | asset_url
+  endif
+
+  assign size_index = 0
+  assign tier_index = 0
+  assign bbc_sizes = section.settings.fallback_sizes | split: ','
+  if bbc_product
+    for opt in bbc_product.options_with_values
+      if opt.name == 'Size'
+        assign size_index = forloop.index
+        assign bbc_sizes = opt.values
+      elsif opt.name == 'Embroidery'
+        assign tier_index = forloop.index
+      endif
+    endfor
+  endif
+
+  assign si = size_index | minus: 1
+  assign ti = tier_index | minus: 1
   assign bbc_base_price = ''
-  for v in product.variants
-    if v.option2 == '0' or v.title contains '/ 0'
-      assign bbc_base_price = v.price
-      assign bbc_base_price_money = v.price | money
-      break
-    endif
-  endfor
+  if bbc_product and tier_index > 0
+    for v in bbc_product.variants
+      if v.options[ti] == '0'
+        assign bbc_base_price = v.price
+        break
+      endif
+    endfor
+  endif
 -%}
 {{ 'baller-belt-studio.css' | asset_url | stylesheet_tag }}
 <script src="{{ 'baller-belt-studio.js' | asset_url }}" defer></script>
 <script src="{{ 'bbc-shopify-cart.js' | asset_url }}" defer></script>
 <script type="application/json" id="bbc-variants-{{ section.id }}">
   {
-    "productId": {{ product.id | json }},
+    "productId": {{ bbc_product.id | json }},
+    "productUrl": {{ bbc_product.url | json }},
+    "ready": {% if bbc_product and size_index > 0 and tier_index > 0 %}true{% else %}false{% endif %},
     "currency": {{ cart.currency.iso_code | json }},
     "artworkEndpoint": {{ section.settings.artwork_endpoint | json }},
     "variants": [
-      {%- for v in product.variants -%}
-      {"id": {{ v.id }}, "size": {{ v.option1 | json }}, "spots": {{ v.option2 | json }}, "price": {{ v.price }}, "available": {{ v.available }}}{% unless forloop.last %},{% endunless %}
+      {%- if bbc_product and size_index > 0 and tier_index > 0 -%}
+      {%- for v in bbc_product.variants -%}
+      {"id": {{ v.id }}, "size": {{ v.options[si] | json }}, "spots": {{ v.options[ti] | json }}, "price": {{ v.price }}, "available": {{ v.available }}}{% unless forloop.last %},{% endunless %}
       {%- endfor -%}
+      {%- endif -%}
     ],
     "threadCodes": {{ section.settings.thread_codes | json }},
     "leatherCodes": {{ section.settings.leather_codes | json }}
   }
 </script>
-<div class="bbs-section color-{{ section.settings.color_scheme }}">
-<baller-belt-studio id="bbs-{{ section.id }}" data-mode="{{ section.settings.start_mode }}" data-view="full" data-finish="silver" data-unit-cents="{{ section.settings.unit_cents }}" data-base-price-cents="{{ bbc_base_price }}" data-persist="bbc-draft-{{ product.id }}" data-orbit-src="{{ 'bbc-orbit.js' | asset_url }}" data-product-id="{{ product.id }}" data-section-id="{{ section.id }}" role="region" aria-label="Baller Belt Co. Belt Studio">
+<style>
+  #shopify-section-{{ section.id }} baller-belt-studio { --paper: rgb(var(--background, 255 255 255)); --sans: var(--text-font-family); --display: var(--heading-font-family); }
+</style>
+<div class="bbs-section color-scheme color-scheme--{{ section.settings.color_scheme.id }}">
+<baller-belt-studio id="bbs-{{ section.id }}" data-mode="{{ section.settings.start_mode }}" data-view="full" data-finish="silver" data-unit-cents="{{ section.settings.unit_cents }}" data-base-price-cents="{{ bbc_base_price }}" data-persist="bbc-draft-{{ bbc_product.id | default: section.id }}" data-orbit-src="{{ 'bbc-orbit.js' | asset_url }}" data-section-id="{{ section.id }}" data-disabled-spots="{{ section.settings.disabled_spots | escape }}" role="region" aria-label="Baller Belt Co. Belt Studio">
   <div class="bbs-visual">
     <div class="bbs-stage">
       <div class="bbs-plane">
         {%- if bbc_first_image -%}
-        {{ bbc_first_image | image_url: width: 1536 | image_tag: class: 'bbs-render', width: 1536, height: 1024, widths: '768, 1152, 1536', sizes: '(min-width: 951px) 62vw, 100vw', fetchpriority: 'high', alt: bbc_first_name | append: ' leather baseball belt with silver-tone buckle and one leather keeper' }}
+        {{ bbc_first_image | image_url: width: 1536 | image_tag: class: 'bbs-render', width: 1536, height: 1024, widths: '768, 1152, 1536', sizes: '(min-width: 951px) 62vw, 100vw', fetchpriority: 'high', alt: bbc_alt }}
         {%- else -%}
-        <div class="bbs-render bbs-render-missing" role="img" aria-label="Render missing — add leather renders in the section settings"></div>
+        <img class="bbs-render" width="1536" height="1024" fetchpriority="high" decoding="async" alt="{{ bbc_alt | escape }}" src="{{ bbc_first_asset | replace: '.webp', '-768.webp' | asset_url }}" srcset="{{ bbc_first_asset | replace: '.webp', '-768.webp' | asset_url }} 768w, {{ bbc_first_asset | asset_url }} 1536w" sizes="(min-width: 951px) 62vw, 100vw">
         {%- endif -%}
         <svg class="bbs-stitch" viewBox="0 0 1536 1024" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
           <defs>
@@ -76,7 +114,7 @@
             </pattern>
             <path id="bbs-{{ section.id }}-arc" d="M536 365 Q880 334 1224 354"/>
           </defs>
-          {%- if section.settings.gold_reference -%}<image class="bbs-gold" width="1536" height="1024" clip-path="url(#bbs-{{ section.id }}-hardware)" data-src="{{ section.settings.gold_reference | image_url: width: 1536 }}"/>{%- endif -%}
+          {%- if bbc_gold != blank -%}<image class="bbs-gold" width="1536" height="1024" clip-path="url(#bbs-{{ section.id }}-hardware)" data-src="{{ bbc_gold }}"/>{%- endif -%}
           <g class="bbs-number" transform="translate(1228,634) rotate(2) scale(1.54)" fill="url(#bbs-{{ section.id }}-thread)" stroke="currentColor" stroke-width="1.2" fill-rule="evenodd"></g>
           <text class="bbs-message" fill="url(#bbs-{{ section.id }}-inside)" stroke="currentColor" stroke-width=".65" text-anchor="middle"><textPath startOffset="50%" href="#bbs-{{ section.id }}-arc"></textPath></text>
         </svg>
@@ -109,8 +147,8 @@
 
   <div class="bbs-panel">
     <div class="bbs-hero">
-      <p class="bbs-category">Custom leather baseball belts</p>
-      <h1>Your number on the outside. Your story on the inside.</h1>
+      <p class="bbs-category">{{ section.settings.category | escape }}</p>
+      <{{ section.settings.heading_tag }}>{{ section.settings.heading | escape }}</{{ section.settings.heading_tag }}>
     </div>
 
     <nav class="bbs-steps" aria-label="Belt Studio steps">
@@ -128,9 +166,17 @@
     <section class="bbs-step" data-step="1" aria-label="Leather">
       <div class="bbs-group">
         <div class="bbs-label">Leather <span data-leather aria-live="polite">Navy Blue</span></div>
-        <div class="bbs-palette" data-teams="{{ section.settings.team_palette | escape }}" data-source="{% if section.settings.team_source %}{{ section.settings.team_source | image_url: width: 1536 }}{% endif %}" role="group" aria-label="Leather color">
+        <div class="bbs-palette" data-teams="{{ section.settings.team_palette | escape }}" data-source="{{ bbc_team_source }}" role="group" aria-label="Leather color">
           {%- for block in section.blocks -%}{%- if block.type == 'leather' -%}
-          <button type="button" class="bbs-swatch" style="--dye:{{ block.settings.hex }}" data-key="{{ block.settings.name | handleize }}"{% if block.settings.render %} data-src="{{ block.settings.render | image_url: width: 1536 }}"{% endif %} data-dark="{{ block.settings.light_leather }}" aria-label="{{ block.settings.name | escape }}" title="{{ block.settings.name | escape }}" aria-pressed="{% if forloop.first %}true{% else %}false{% endif %}" {{ block.shopify_attributes }}></button>
+            {%- liquid
+              assign src = ''
+              if block.settings.render
+                assign src = block.settings.render | image_url: width: 1536
+              elsif block.settings.asset_name != blank
+                assign src = block.settings.asset_name | asset_url
+              endif
+            -%}
+          <button type="button" class="bbs-swatch" style="--dye:{{ block.settings.hex }}" data-key="{{ block.settings.name | handleize }}"{% if src != blank %} data-src="{{ src }}"{% endif %} data-dark="{{ block.settings.light_leather }}" aria-label="{{ block.settings.name | escape }}" title="{{ block.settings.name | escape }}" aria-pressed="false" {{ block.shopify_attributes }}></button>
           {%- endif -%}{%- endfor -%}
         </div>
         <button type="button" class="bbs-more-colors" aria-expanded="false">+18 team colors</button>
@@ -139,7 +185,7 @@
         <div class="bbs-label">Buckle finish <span class="bbs-muted">Appearance only</span></div>
         <div class="bbs-metals" role="group" aria-label="Buckle finish">
           <button type="button" data-metal="silver" aria-pressed="true"><i></i>Silver-tone</button>
-          {%- if section.settings.gold_reference -%}<button type="button" data-metal="gold" aria-pressed="false"><i></i>Gold-tone</button>{%- endif -%}
+          {%- if bbc_gold != blank -%}<button type="button" data-metal="gold" aria-pressed="false"><i></i>Gold-tone</button>{%- endif -%}
         </div>
       </div>
       <div class="bbs-group bbs-details">
@@ -241,8 +287,8 @@
           <text x="160" y="140" text-anchor="middle" font-size="13" font-family="system-ui,sans-serif" fill="#151515">Around the waist, over game pants</text>
           <text x="160" y="22" text-anchor="middle" font-size="12" font-family="system-ui,sans-serif" fill="#6e1f1f">soft tape · through the belt loops</text>
         </svg>
-        <p class="bbs-small">{{ section.settings.size_method }}</p>
-        <p class="bbs-small"><b>Buying as a gift?</b> Measure a belt they already wear in their game pants, or the waist size of those pants, and check it against the size guide. <a href="{{ section.settings.size_guide_url | default: '/pages/size-guide' }}">Open the size guide</a>.</p>
+        <div class="bbs-small">{{ section.settings.size_method }}</div>
+        <p class="bbs-small"><b>Buying as a gift?</b> Measure a belt they already wear in their game pants, or the waist size of those pants, and check it against the size guide. <a href="{{ section.settings.size_guide_url | default: '#' }}">Open the size guide</a>.</p>
       </div>
     </section>
 
@@ -252,8 +298,8 @@
       <canvas class="bbs-proof-plan" width="1536" height="1024" role="img" aria-label="Placement guide: front, back and inside lining"></canvas>
       <dl></dl>
       <div class="bbs-charges" aria-label="Itemized charges"></div>
-      <p class="bbs-small"><b>Estimated ship window:</b> <span>{{ product.metafields.bbc.ship_window | default: section.settings.ship_window | default: "Confirmed at checkout" }}</span></p>
-      <details class="bbs-policy"><summary>Custom-order policy</summary><p>{{ section.settings.policy }}</p></details>
+      <p class="bbs-small"><b>Estimated ship window:</b> <span>{{ bbc_product.metafields.bbc.ship_window | default: section.settings.ship_window }}</span></p>
+      <details class="bbs-policy"><summary>Custom-order policy</summary><div>{{ section.settings.policy }}</div></details>
       <label class="bbs-confirm-label"><input type="checkbox" class="bbs-confirm"> I checked the size and the exact spelling and capitalization of every mark.</label>
       <button class="bbs-action bbs-add" type="button" disabled>Add My Belt to Cart <span aria-hidden="true">→</span></button>
       <p class="bbs-added" role="status" hidden></p>
@@ -262,14 +308,14 @@
         <button class="bbs-png" type="button">Download design image (.png)</button>
         <button class="bbs-save" type="button">Download private details, incl. inside message (.txt)</button>
         
-        <a class="bbs-teamlink" href="{{ section.settings.team_url | default: '/products/custom-team-belts' }}">Turn this into a team order →</a>
+        <a class="bbs-teamlink" href="{{ section.settings.team_url | default: routes.root_url | append: 'products/custom-team-belts' }}">Turn this into a team order →</a>
       </div>
     </section>
 
     <div class="bbs-hero-cta">
       <button type="button" class="bbs-action bbs-start">Build My Belt <span aria-hidden="true">→</span></button>
-      <a href="{{ section.settings.team_url | default: '/products/custom-team-belts' }}" class="bbs-team-link">Outfit My Team</a>
-      <p class="bbs-start-meta">{% if bbc_base_price != blank %}From {{ bbc_base_price_money }}{% endif %}{% if section.settings.ship_window != blank %} · {{ section.settings.ship_window }}{% endif %}</p>
+      <a href="{{ section.settings.team_url | default: routes.root_url | append: 'products/custom-team-belts' }}" class="bbs-team-link">Outfit My Team</a>
+      <p class="bbs-start-meta">{% if bbc_base_price != blank %}From {{ bbc_base_price | money }} · {% endif %}{{ section.settings.ship_window }}</p>
     </div>
 
     <div class="bbs-bar">
@@ -291,40 +337,272 @@
   "tag": "section",
   "class": "section-baller-belt-studio",
   "settings": [
-    { "type": "select", "id": "start_mode", "label": "Start in", "default": "hero", "options": [ { "value": "hero", "label": "Hero (first step)" }, { "value": "build", "label": "Full studio" } ] },
-    { "type": "header", "content": "Renders" },
-    { "type": "image_picker", "id": "gold_reference", "label": "Gold-tone hardware reference (bbc-gold)", "info": "Gold-on-navy reference in the SAME pose. Only the frame and prong are clipped. Leave empty to hide Gold-tone." },
-    { "type": "image_picker", "id": "team_source", "label": "Team color source (bbc-carolina)", "info": "The 18 team leathers are generated from this material master." },
-    { "type": "textarea", "id": "team_palette", "label": "Team leather palette (Name|#HEX per line)", "default": "Aqua|#25C7CD\nTeal|#008385\nForest Green|#154734\nKelly Green|#009739\nNeon Green|#9BFA20\nPurple|#582C83\nPink|#F77EB7\nMaroon|#590F2B\nCardinal Red|#981C32\nBurnt Orange|#BF5700\nTennessee Orange|#FF8200\nYellow|#FFDD00\nCharcoal Gray|#4E5259\nSilver Gray|#B4BBC3\nCream|#F0E5CB\nVegas Gold|#C5B783\nAthletic Gold|#FFB81C\nBrown|#693D2B" },
-    { "type": "textarea", "id": "thread_palette", "label": "Thread palette (Name|#HEX per line)", "default": "Navy|#14223D\nRoyal Blue|#1B45C6\nCarolina Blue|#8FC4E6\nAqua|#25C7CD\nTeal|#008385\nForest Green|#154734\nKelly Green|#009739\nNeon Green|#9BFA20\nPurple|#582C83\nPink|#F77EB7\nMaroon|#590F2B\nCardinal Red|#981C32\nRed|#C6161C\nBurnt Orange|#BF5700\nTennessee Orange|#FF8200\nYellow|#FFDD00\nBlack|#101114\nCharcoal Gray|#4E5259\nSilver|#C0C6CD\nWhite|#FFFFFF\nIvory|#FFF9E9\nVegas Gold|#C5B783\nGold|#E9AA26\nBrown|#693D2B" },
-    { "type": "textarea", "id": "thread_codes", "label": "Thread supplier codes (Name|CODE per line)", "info": "Required for production. Empty = code TBC on work orders." },
-    { "type": "textarea", "id": "leather_codes", "label": "Leather supplier codes (Name|CODE per line)" },
-    { "type": "header", "content": "Pricing & fit" },
-    { "type": "number", "id": "unit_cents", "label": "Embroidery per spot (cents) — display only", "default": 500, "info": "Charged through the Embroidery variant option, never by this number." },
-    { "type": "text", "id": "fallback_sizes", "label": "Sizes if the product has no Size option", "default": "" },
-    { "type": "richtext", "id": "size_method", "label": "Sizing method" },
-    { "type": "text", "id": "ship_window", "label": "Production / ship estimate" },
-    { "type": "richtext", "id": "policy", "label": "Custom-order policy" },
-    { "type": "url", "id": "team_url", "label": "Team orders page" },
-    { "type": "url", "id": "size_guide_url", "label": "Size guide page" },
-    { "type": "text", "id": "artwork_endpoint", "label": "Private artwork upload endpoint", "info": "HTTPS endpoint of the merchant's art-upload app/backend. Empty = logos can be previewed but not purchased." },
-    { "type": "color_scheme", "id": "color_scheme", "label": "Color scheme", "default": "scheme-1" }
+    {
+      "type": "product",
+      "id": "product",
+      "label": "Belt Studio product",
+      "info": "Leave empty on a product page to use that product. On the homepage, pick the product with Size × Embroidery variants."
+    },
+    {
+      "type": "select",
+      "id": "start_mode",
+      "label": "Start in",
+      "default": "hero",
+      "options": [
+        {
+          "value": "hero",
+          "label": "Hero (first step)"
+        },
+        {
+          "value": "build",
+          "label": "Full studio"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "category",
+      "label": "Category line",
+      "default": "Custom leather baseball belts"
+    },
+    {
+      "type": "text",
+      "id": "heading",
+      "label": "Headline",
+      "default": "Your number on the outside. Your story on the inside."
+    },
+    {
+      "type": "select",
+      "id": "heading_tag",
+      "label": "Headline tag",
+      "default": "h1",
+      "options": [
+        {
+          "value": "h1",
+          "label": "H1"
+        },
+        {
+          "value": "h2",
+          "label": "H2"
+        }
+      ]
+    },
+    {
+      "type": "text",
+      "id": "disabled_spots",
+      "label": "Turn off locations",
+      "default": "",
+      "info": "Comma-separated keys the maker doesn't offer: tip, opposite, backLeft, back, backRight, inside. Your FAQ lists 3 areas (front, side, inner back) — confirm which keys those are."
+    },
+    {
+      "type": "header",
+      "content": "Renders"
+    },
+    {
+      "type": "image_picker",
+      "id": "gold_reference",
+      "label": "Gold-tone hardware reference",
+      "info": "Gold-on-navy reference in the same pose. Overrides the theme asset below."
+    },
+    {
+      "type": "text",
+      "id": "gold_asset",
+      "label": "Gold reference theme asset",
+      "default": "bbc-gold.webp",
+      "info": "Leave both empty to hide Gold-tone."
+    },
+    {
+      "type": "image_picker",
+      "id": "team_source",
+      "label": "Team color source image",
+      "info": "Material master the 18 team leathers are generated from."
+    },
+    {
+      "type": "text",
+      "id": "team_asset",
+      "label": "Team color source theme asset",
+      "default": "bbc-carolina.webp"
+    },
+    {
+      "type": "textarea",
+      "id": "team_palette",
+      "label": "Team leather palette (Name|#HEX per line)",
+      "default": "Aqua|#25C7CD\nTeal|#008385\nForest Green|#154734\nKelly Green|#009739\nNeon Green|#9BFA20\nPurple|#582C83\nPink|#F77EB7\nMaroon|#590F2B\nCardinal Red|#981C32\nBurnt Orange|#BF5700\nTennessee Orange|#FF8200\nYellow|#FFDD00\nCharcoal Gray|#4E5259\nSilver Gray|#B4BBC3\nCream|#F0E5CB\nVegas Gold|#C5B783\nAthletic Gold|#FFB81C\nBrown|#693D2B"
+    },
+    {
+      "type": "textarea",
+      "id": "thread_palette",
+      "label": "Thread palette (Name|#HEX per line)",
+      "default": "Navy|#14223D\nRoyal Blue|#1B45C6\nCarolina Blue|#8FC4E6\nAqua|#25C7CD\nTeal|#008385\nForest Green|#154734\nKelly Green|#009739\nNeon Green|#9BFA20\nPurple|#582C83\nPink|#F77EB7\nMaroon|#590F2B\nCardinal Red|#981C32\nRed|#C6161C\nBurnt Orange|#BF5700\nTennessee Orange|#FF8200\nYellow|#FFDD00\nBlack|#101114\nCharcoal Gray|#4E5259\nSilver|#C0C6CD\nWhite|#FFFFFF\nIvory|#FFF9E9\nVegas Gold|#C5B783\nGold|#E9AA26\nBrown|#693D2B"
+    },
+    {
+      "type": "textarea",
+      "id": "thread_codes",
+      "label": "Thread supplier codes (Name|CODE per line)",
+      "info": "Every thread you sell needs a code before it can be added to cart."
+    },
+    {
+      "type": "textarea",
+      "id": "leather_codes",
+      "label": "Leather supplier codes (Name|CODE per line)"
+    },
+    {
+      "type": "header",
+      "content": "Pricing, fit and policy"
+    },
+    {
+      "type": "number",
+      "id": "unit_cents",
+      "label": "Embroidery per spot, in cents (display only)",
+      "default": 500,
+      "info": "Money is charged by the Embroidery variant, never by this number."
+    },
+    {
+      "type": "text",
+      "id": "fallback_sizes",
+      "label": "Sizes if the product has no Size option",
+      "default": "26,28,30,32,34,36",
+      "info": "Default taken from the Custom Team Belt page. Confirm the single-belt range."
+    },
+    {
+      "type": "richtext",
+      "id": "size_method",
+      "label": "Sizing method",
+      "default": "<p>Sizing method to be confirmed by Baller Belt Co.</p>"
+    },
+    {
+      "type": "text",
+      "id": "ship_window",
+      "label": "Production / delivery estimate",
+      "default": "Usually arrives in 10–14 business days (14–21 overseas)"
+    },
+    {
+      "type": "richtext",
+      "id": "policy",
+      "label": "Custom-order policy",
+      "default": "<p>Every belt is custom-made, so orders can’t be canceled once placed.</p>"
+    },
+    {
+      "type": "url",
+      "id": "team_url",
+      "label": "Team orders page"
+    },
+    {
+      "type": "url",
+      "id": "size_guide_url",
+      "label": "Size guide page"
+    },
+    {
+      "type": "text",
+      "id": "artwork_endpoint",
+      "label": "Private artwork upload endpoint",
+      "info": "HTTPS endpoint of a private art-upload service. Empty = logos preview but can’t be purchased."
+    },
+    {
+      "type": "color_scheme",
+      "id": "color_scheme",
+      "label": "Color scheme",
+      "default": "scheme-1"
+    }
   ],
   "blocks": [
-    { "type": "leather", "name": "Leather (rendered)", "settings": [
-      { "type": "text", "id": "name", "label": "Name", "default": "Navy Blue" },
-      { "type": "color", "id": "hex", "label": "Approved sRGB swatch", "default": "#152039" },
-      { "type": "image_picker", "id": "render", "label": "Matched 1536×1024 render", "info": "Same camera, scale and crop as every other render. Without an image the color is disabled." },
-      { "type": "checkbox", "id": "light_leather", "label": "Light leather (auto thread = navy)", "default": false }
-    ] }
+    {
+      "type": "leather",
+      "name": "Leather (rendered)",
+      "settings": [
+        {
+          "type": "text",
+          "id": "name",
+          "label": "Name",
+          "default": "Navy Blue"
+        },
+        {
+          "type": "color",
+          "id": "hex",
+          "label": "Approved sRGB swatch",
+          "default": "#152039"
+        },
+        {
+          "type": "image_picker",
+          "id": "render",
+          "label": "Matched 1536×1024 render",
+          "info": "Overrides the theme asset. Same camera, scale and crop as every other render."
+        },
+        {
+          "type": "text",
+          "id": "asset_name",
+          "label": "Render theme asset",
+          "info": "e.g. bbc-navy.webp. With no image or asset the color is disabled."
+        },
+        {
+          "type": "checkbox",
+          "id": "light_leather",
+          "label": "Light leather (auto thread is navy)",
+          "default": false
+        }
+      ]
+    }
   ],
-  "presets": [ { "name": "Baller Belt Studio", "blocks": [
-    { "type": "leather", "settings": { "name": "Navy Blue", "hex": "#152039" } },
-    { "type": "leather", "settings": { "name": "Royal Blue", "hex": "#1B45C6" } },
-    { "type": "leather", "settings": { "name": "Carolina Blue", "hex": "#8FC4E6", "light_leather": true } },
-    { "type": "leather", "settings": { "name": "Red", "hex": "#C6161C" } },
-    { "type": "leather", "settings": { "name": "Black", "hex": "#161719" } },
-    { "type": "leather", "settings": { "name": "White", "hex": "#ECECEA", "light_leather": true } }
-  ] } ]
+  "presets": [
+    {
+      "name": "Baller Belt Studio",
+      "blocks": [
+        {
+          "type": "leather",
+          "settings": {
+            "name": "Navy Blue",
+            "hex": "#152039",
+            "asset_name": "bbc-navy.webp",
+            "light_leather": false
+          }
+        },
+        {
+          "type": "leather",
+          "settings": {
+            "name": "Royal Blue",
+            "hex": "#1B45C6",
+            "asset_name": "bbc-royal.webp",
+            "light_leather": false
+          }
+        },
+        {
+          "type": "leather",
+          "settings": {
+            "name": "Carolina Blue",
+            "hex": "#8FC4E6",
+            "asset_name": "bbc-carolina.webp",
+            "light_leather": true
+          }
+        },
+        {
+          "type": "leather",
+          "settings": {
+            "name": "Red",
+            "hex": "#C6161C",
+            "asset_name": "bbc-red.webp",
+            "light_leather": false
+          }
+        },
+        {
+          "type": "leather",
+          "settings": {
+            "name": "Black",
+            "hex": "#161719",
+            "asset_name": "bbc-black.webp",
+            "light_leather": false
+          }
+        },
+        {
+          "type": "leather",
+          "settings": {
+            "name": "White",
+            "hex": "#ECECEA",
+            "asset_name": "bbc-white.webp",
+            "light_leather": true
+          }
+        }
+      ]
+    }
+  ]
 }
 {% endschema %}
