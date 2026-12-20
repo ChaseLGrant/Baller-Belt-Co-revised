@@ -59,14 +59,14 @@
       const base = cfg.variants.find(v => v.size === d.size && String(v.spots) === '0');
       if (!base || variant.price !== base.price + n * Number(studio.dataset.unitCents || 500)) return { ok: false, message: "This belt's prices are being updated. Please contact us to order." };
       const props = {
-        'Leather': d.leather + (leatherCodes[d.leather] ? ' (' + leatherCodes[d.leather] + ')' : ''),
+        'Leather': d.leather + (leatherCodes[d.leather] && leatherCodes[d.leather] !== d.leather ? ' (' + leatherCodes[d.leather] + ')' : ''),
         'Buckle': d.finish === 'gold' ? 'Gold-tone' : 'Silver-tone'
       };
       for (const k of Object.keys(titles)) {
         if (d.spotTypes[k] === 'text') {
           const code = threadCodes[d.threads[k]];
           if (!code) return { ok: false, message: 'Thread ' + d.threads[k] + ' has no supplier code yet. Please choose another color or contact us.' };
-          props[titles[k]] = d.spots[k] + ' — ' + d.threads[k] + ' thread (' + code + ')';
+          props[titles[k]] = d.spots[k] + ' — ' + d.threads[k] + ' thread' + (code !== d.threads[k] ? ' (' + code + ')' : '');
         } else if (d.spotTypes[k] === 'logo') props[titles[k]] = 'Team logo';
       }
       if (d.logoSpots.length) {
