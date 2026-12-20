@@ -84,10 +84,10 @@
   }
 </script>
 <style>
-  #shopify-section-{{ section.id }} baller-belt-studio { --paper: rgb(var(--background, 255 255 255)); --sans: var(--text-font-family); --display: var(--heading-font-family); }
+  #shopify-section-{{ section.id }} baller-belt-studio { --paper: #f4f1ea; --ink: #0b0c0e; --ox: #b84a00; --sans: var(--text-font-family); --display: var(--heading-font-family); }
 </style>
 <div class="bbs-section color-scheme color-scheme--{{ section.settings.color_scheme.id }}">
-<baller-belt-studio id="bbs-{{ section.id }}" data-mode="{{ section.settings.start_mode }}" data-view="full" data-finish="silver" data-unit-cents="{{ section.settings.unit_cents }}" data-base-price-cents="{{ bbc_base_price }}" data-persist="bbc-draft-{{ bbc_product.id | default: section.id }}" data-orbit-src="{{ 'bbc-orbit.js' | asset_url }}" data-section-id="{{ section.id }}" data-disabled-spots="{{ section.settings.disabled_spots | escape }}" role="region" aria-label="Baller Belt Co. Belt Studio">
+<baller-belt-studio id="bbs-{{ section.id }}" data-mode="{{ section.settings.start_mode }}" data-view="full" data-finish="silver" data-unit-cents="{{ section.settings.unit_cents }}" data-base-price-cents="{{ bbc_base_price }}" data-persist="bbc-draft-{{ bbc_product.id | default: section.id }}" {% if section.settings.enable_3d %}data-orbit-src="{{ 'bbc-orbit.js' | asset_url }}"{% else %}data-no-webgl{% endif %} data-section-id="{{ section.id }}" data-disabled-spots="{{ section.settings.disabled_spots | escape }}" role="region" aria-label="Baller Belt Co. Belt Studio">
   <div class="bbs-visual">
     <div class="bbs-stage">
       <div class="bbs-plane">
@@ -137,12 +137,12 @@
     </div>
     <div class="bbs-views" role="group" aria-label="Product view">
       <button type="button" data-angle="full" aria-pressed="true">Studio</button>
-      <button type="button" data-angle="all" aria-pressed="false">360°</button>
-      <button type="button" data-angle="buckle" aria-pressed="false">Buckle</button>
-      <button type="button" data-angle="rear" aria-pressed="false">Back</button>
-      <button type="button" data-angle="inside" aria-pressed="false">Inside</button>
+      <button type="button" data-angle="all" aria-pressed="false">{% if section.settings.enable_3d %}360°{% else %}Placement{% endif %}</button>
+      {%- if section.settings.enable_3d -%}<button type="button" data-angle="buckle" aria-pressed="false">Buckle</button>{%- endif -%}
+      {%- if section.settings.enable_3d -%}<button type="button" data-angle="rear" aria-pressed="false">Back</button>{%- endif -%}
+      {%- if section.settings.enable_3d -%}<button type="button" data-angle="inside" aria-pressed="false">Inside</button>{%- endif -%}
     </div>
-    <p class="bbs-alt" hidden>3D is unavailable on this device. Showing the labeled placement guide.</p>
+    <p class="bbs-alt" hidden>{% if section.settings.enable_3d %}3D is unavailable on this device. Showing the labeled placement guide.{% else %}Placement guide: where each spot sits on your belt.{% endif %}</p>
   </div>
 
   <div class="bbs-panel">
@@ -392,6 +392,13 @@
       "id": "disabled_spots",
       "label": "Turn off spots",
       "info": "Comma-separated keys the maker doesn't offer: tip, opposite, backLeft, back, backRight, inside. Your FAQ lists 3 areas (front, side, inner back) — confirm which keys those are."
+    },
+    {
+      "type": "checkbox",
+      "id": "enable_3d",
+      "label": "Show 360° 3D view",
+      "info": "Adds the 360° spin and close-up views next to the studio image.",
+      "default": true
     },
     {
       "type": "header",
