@@ -429,7 +429,7 @@
         if (orbit) orbit.update(visualData());
         if (!flat.hidden) plan(flat.querySelector('canvas').getContext('2d'), visualData());
       };
-      const view = key => {
+      const show = key => {
         const photo = key === 'full';
         this.dataset.view = key;
         press(views, views.find(b => b.dataset.angle === key) || views.find(b => b.dataset.angle === 'all'));
@@ -454,7 +454,9 @@
           spinPane.hidden = true; flat.hidden = false; get('.bbs-alt').hidden = false; repaint();
         }
       };
-      this.view = view;
+      // Keep the real belt photo on screen. Only an explicit tap on a view button opens the 360° view; once open, edits can move it to their spot.
+      const view = key => show(key !== 'full' && plane.hidden ? key : 'full');
+      this.view = show;
       // The 3D bundle (Three.js) loads on demand or when the browser is idle, so it never competes with the hero render.
       let orbitRequested = false;
       function loadOrbit() {
@@ -462,12 +464,12 @@
         if (orbitRequested || !src || window.BallerBeltOrbit) return;
         orbitRequested = true;
         const sc = document.createElement('script'); sc.src = src; sc.async = true;
-        sc.onerror = () => { failed = true; if (host.dataset.view !== 'full') view(host.dataset.view); };
+        sc.onerror = () => { failed = true; if (host.dataset.view !== 'full') show(host.dataset.view); };
         document.head.append(sc);
       }
       const idle = window.requestIdleCallback || (f => setTimeout(f, 1500));
       if (document.readyState === 'complete') idle(loadOrbit); else window.addEventListener('load', () => idle(loadOrbit, { timeout: 4000 }), { once: true });
-      const ready = () => { if (this.isConnected && this.dataset.view !== 'full') view(this.dataset.view); };
+      const ready = () => { if (this.isConnected && this.dataset.view !== 'full') show(this.dataset.view); };
       if (!window.BallerBeltOrbit) document.addEventListener('baller-belt-ready', ready, { once: true });
       this.cleanup = () => { orbit?.dispose(); orbit = null; document.removeEventListener('baller-belt-ready', ready); };
       function labelImage() {
@@ -638,7 +640,7 @@
               else if (editStep === 1) view(k === 'Buckle' ? 'buckle' : 'full');
             });
             term.append(' ', b);
-            if (id) { const show = document.createElement('button'); show.type = 'button'; show.className = 'bbs-show-row'; show.textContent = 'Show'; show.setAttribute('aria-label', 'Show ' + k + ' on the belt'); show.addEventListener('click', () => view(id)); term.append(' ', show); }
+            if (id) { const show = document.createElement('button'); show.type = 'button'; show.className = 'bbs-show-row'; show.textContent = 'Show'; show.setAttribute('aria-label', 'Show ' + k + ' on the belt'); show.addEventListener('click', () => host.view(id)); term.append(' ', show); }
           }
           val.textContent = v;
           if (extra) { const amount = document.createElement('span'); amount.textContent = extra; val.append(amount); }
@@ -725,7 +727,7 @@
       auto.addEventListener('click', () => chooseThread(null));
       swatches.forEach(b => b.addEventListener('click', () => { if (!b.disabled) select(b, chosen); }));
       finishes.forEach(b => b.addEventListener('click', () => { select(pending, b.dataset.metal); view('buckle'); }));
-      views.forEach(b => b.addEventListener('click', () => view(b.dataset.angle)));
+      views.forEach(b => b.addEventListener('click', () => show(b.dataset.angle)));
       get('.bbs-more-colors')?.addEventListener('click', e => {
         const open = this.toggleAttribute('data-all-colors');
         e.currentTarget.setAttribute('aria-expanded', String(open));
