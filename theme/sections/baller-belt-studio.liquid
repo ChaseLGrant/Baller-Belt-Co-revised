@@ -189,7 +189,7 @@
         </div>
       </div>
       <div class="bbs-group bbs-details">
-        <div class="bbs-label">Built the same on every belt <span class="bbs-flag">Concept · confirm with maker</span></div>
+        <div class="bbs-label">Built the same on every belt</div>
         <ul>
           <li>Fully rounded, stitched tip</li>
           <li>One stitched leather keeper</li>
@@ -208,6 +208,10 @@
 
     <!-- 02 / PERSONALIZE -->
     <section class="bbs-step" data-step="2" aria-label="Personalize" hidden>
+      {%- if section.settings.artwork_endpoint == blank -%}
+      <p class="bbs-group bbs-small bbs-logo-alt"><b>Want your team logo on it?</b> Logo belts are ordered on our <a href="{{ section.settings.team_url | default: routes.root_url | append: 'products/custom-team-belts' }}">team order page</a>, where you can upload your logo. Works for a single belt too.</p>
+      <style>#bbs-{{ section.id }} .bbs-logo-box{display:none!important}</style>
+      {%- endif -%}
       <div class="bbs-group bbs-logo-box">
         <div class="bbs-logo-top">
           <div><div class="bbs-label">Team logo</div><span class="bbs-logo-types">PNG or JPEG · optional</span></div>
@@ -288,7 +292,7 @@
           <text x="160" y="22" text-anchor="middle" font-size="12" font-family="system-ui,sans-serif" fill="#6e1f1f">soft tape · through the belt loops</text>
         </svg>
         <div class="bbs-small">{{ section.settings.size_method }}</div>
-        <p class="bbs-small"><b>Buying as a gift?</b> Measure a belt they already wear in their game pants, or the waist size of those pants, and check it against the size guide. <a href="{{ section.settings.size_guide_url | default: '#' }}">Open the size guide</a>.</p>
+        <p class="bbs-small"><b>Buying as a gift?</b> Measure a belt they already wear in their game pants, or the waist size of those pants, {% if section.settings.size_guide_url != blank %}and check it against the size guide. <a href="{{ section.settings.size_guide_url }}">Open the size guide</a>.{% else %}and order that size in inches.{% endif %}</p>
       </div>
     </section>
 
