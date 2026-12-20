@@ -80,7 +80,7 @@ const server = http.createServer((req, res) => {
 
   // Edit from the cart: /products/handle?bbc_edit=<key>
   const key = cart.items[0].key;
-  const p2 = await open(B + '/products/custom-belt?bbc_edit=' + encodeURIComponent(key));
+  const p2 = await open(B + '/products/custom-belt?view=belt-studio&bbc_edit=' + encodeURIComponent(key));
   await p2.waitForFunction(() => { const s = document.querySelector('baller-belt-studio'); return s.getDesign().spots.tip === '24' && s.dataset.step === '4' && /Update/.test(document.querySelector('.bbs-add').textContent); }, null, { timeout: 8000 });
   check('Edit link reopens the saved design', true);
   await p2.click('.bbs-edit-row[aria-label*="tip" i]');
@@ -90,7 +90,7 @@ const server = http.createServer((req, res) => {
   await p2.waitForFunction(() => window.cartEvents.length === 1, null, { timeout: 8000 });
   check('Edit replaces the old line instead of adding a second belt', cart.items.length === 1 && cart.items[0].properties['Belt tip']?.startsWith('25 ') && cart.items[0].id === 1000 + 3 * 7 + 1, JSON.stringify(cart.items.map(i => i.id)));
   check('Edit removes the old line by its key', changes.length === 1 && changes[0].id === key && changes[0].quantity === 0);
-  check('Edit URL is cleaned up after saving', !p2.url().includes('bbc_edit'));
+  check('Edit URL is cleaned up after saving (keeps view=belt-studio)', !p2.url().includes('bbc_edit') && p2.url().includes('view=belt-studio'));
 
   // Sold-out size is refused before anything is sent
   reset();

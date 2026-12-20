@@ -201,10 +201,10 @@ LCP **~2.5 s** (2524–2544 ms across runs), CLS **0**. Swatch tap → paint 12 
 ## 9. Preview on an unpublished Shopify theme, and roll back
 
 1. **Online Store → Themes → Add theme → Upload zip file**, choose `dist/baller-belt-co-theme-with-studio.zip`. Shopify adds it as an **unpublished** theme. Your live theme keeps running.
-2. **Products → Add product:** create the belt from section 5 and leave it as a **Draft**. Under **Theme template**, choose `belt-studio`.
-3. On the uploaded theme, click **Customize**, open the draft product, and select the **Belt Studio** section. Fill in **Thread supplier codes** (Name|CODE, one per line; every thread you sell needs one), check sizes, ship window and policy, and turn off any spots you don't offer.
+2. **Products → Add product:** create the belt from section 5 and leave it as a **Draft**. Leave **Theme template** on Default for now: Shopify only lists templates from the *live* theme, so `belt-studio` appears there only after this copy is published. Until then, the copy shows the studio through `?view=belt-studio`, which the theme editor and the Edit design link both use.
+3. On the uploaded theme, click **Customize**, choose **Products → belt-studio** in the top dropdown, set your draft belt as the preview product, and select the **Belt Studio** section. Fill in **Thread supplier codes** (Name|CODE, one per line; every thread you sell needs one), check sizes, ship window and policy, and turn off any spots you don't offer.
 4. Click the **eye/Preview** button and try it on your phone: build a belt, add to cart, open the cart drawer, click **Edit design**, and change it. Stop before paying, or use Shopify's test payments.
-5. **Don't publish** until you've approved it. Publishing later switches every visitor to this copy, so first check that the copy's other pages still match your live theme (theme settings changed after 19 Dec 2026 aren't in this zip).
+5. **Don't publish** until you've approved it. After publishing, set the belt's **Theme template** to `belt-studio` so its normal link shows the studio. Publishing later switches every visitor to this copy, so first check that the copy's other pages still match your live theme (theme settings changed after 19 Dec 2026 aren't in this zip).
 6. **Roll back:** delete the uploaded theme, or simply never publish it. Delete the draft product if you want. The live theme, Kickflip and Upload-Lift were never changed.
 
 ## 10. Render prompts for missing views (no image generator was available here)

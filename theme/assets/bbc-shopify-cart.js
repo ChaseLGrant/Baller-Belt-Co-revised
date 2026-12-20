@@ -95,7 +95,7 @@
           last = await cartJSON('cart/add.js', { items: [{ id: variant.id, quantity: 1, properties: props }], sections: sections.join(',') });
         }
         await announce(sections, last);
-        if (key && editKey) history.replaceState(null, '', location.pathname);
+        if (key && editKey) { const q = new URLSearchParams(location.search); q.delete('bbc_edit'); history.replaceState(null, '', location.pathname + (q.toString() ? '?' + q : '')); }
         return { ok: true, message: key ? 'Cart updated.' : 'Added to cart.' };
       } catch (e) { return { ok: false, message: e.message }; }
     };
