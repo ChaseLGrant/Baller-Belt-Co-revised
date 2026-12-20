@@ -76,7 +76,6 @@
         "category": "Custom leather baseball belts",
         "heading": "Your number on the outside. Your story on the inside.",
         "heading_tag": "h1",
-        "disabled_spots": "",
         "gold_asset": "bbc-gold.webp",
         "team_asset": "bbc-carolina.webp",
         "team_palette": "Aqua|#25C7CD\nTeal|#008385\nForest Green|#154734\nKelly Green|#009739\nNeon Green|#9BFA20\nPurple|#582C83\nPink|#F77EB7\nMaroon|#590F2B\nCardinal Red|#981C32\nBurnt Orange|#BF5700\nTennessee Orange|#FF8200\nYellow|#FFDD00\nCharcoal Gray|#4E5259\nSilver Gray|#B4BBC3\nCream|#F0E5CB\nVegas Gold|#C5B783\nAthletic Gold|#FFB81C\nBrown|#693D2B",
@@ -136,18 +135,15 @@
         "question_qAYUpY"
       ],
       "settings": {
-        "color_scheme": "",
         "separate_section_with_border": true,
         "show_categories": false,
         "subheading": "Need help?",
-        "title": "CUSTOM BELT FAQs",
-        "content": ""
+        "title": "CUSTOM BELT FAQs"
       }
     },
     "related-products": {
       "type": "related-products",
       "settings": {
-        "color_scheme": "",
         "separate_section_with_border": false,
         "hide_product_information": false,
         "stack_products": false,
@@ -156,9 +152,7 @@
         "products_per_row_desktop": 4,
         "horizontal_spacing_factor": 1.2,
         "vertical_spacing_factor": 1.6,
-        "subheading": "",
-        "title": "Related products",
-        "content": ""
+        "title": "Related products"
       }
     }
   },

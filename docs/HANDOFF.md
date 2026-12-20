@@ -1,6 +1,6 @@
 # Baller Belt Co. — Handoff
 
-**Status:** working demo storefront, plus the Belt Studio fitted into your real theme (Prestige 8.3.0, exported 19 Dec 2026) as an **upload-ready, unpublished copy**: `dist/baller-belt-co-theme-with-studio.zip`. **Nothing was published. No live product, app or order was touched, and no money was spent.**
+**Status:** working demo storefront, plus the Belt Studio fitted into your real theme (Prestige 8.3.0, exported 19 Dec 2026) as an **upload-ready, unpublished copy**: `dist/baller-belt-co-theme-with-studio-v2.zip`. **Nothing was published. No live product, app or order was touched, and no money was spent.**
 The demo (`index.html`) still runs on labeled demo data in `assets/bbc-config.js`, now updated with facts from your theme (delivery times, no-cancellation policy, sizes 26–36).
 
 ## 0. Your theme: what I found and what I changed
@@ -60,7 +60,7 @@ assets/bbc-store.js / .css      Storefront: routing, looks, simulated cart, team
 assets/renders/                 bbc-{navy,royal,carolina,red,black,white,gold}.webp (1536×1024) + 600/768 px sizes
 assets/fonts/                   Barlow Condensed 700/800 (SIL OFL), self-hosted
 theme/                          Your Prestige theme. Commit b2db274 is the untouched export; later commits add the studio (section 0)
-dist/baller-belt-co-theme-with-studio.zip   theme/ zipped, ready for Online Store → Themes → Add theme → Upload zip file
+dist/baller-belt-co-theme-with-studio-v2.zip   theme/ zipped, ready for Online Store → Themes → Add theme → Upload zip file
 shopify/functions/bbc-cart-validation/       Proposed server-side tier check (Shopify Function). Not deployed; unit-checked (tests/validation-function.js)
 tests/acceptance.js             Automated acceptance test for the demo (the brief's script). See section 8
 tests/render-theme-section.js   Renders the theme section with a sample product (liquidjs). See section 8
@@ -200,7 +200,7 @@ LCP **~2.5 s** (2524–2544 ms across runs), CLS **0**. Swatch tap → paint 12 
 
 ## 9. Preview on an unpublished Shopify theme, and roll back
 
-1. **Online Store → Themes → Add theme → Upload zip file**, choose `dist/baller-belt-co-theme-with-studio.zip`. Shopify adds it as an **unpublished** theme. Your live theme keeps running.
+1. **Online Store → Themes → Add theme → Upload zip file**, choose `dist/baller-belt-co-theme-with-studio-v2.zip`. Shopify adds it as an **unpublished** theme. Your live theme keeps running.
 2. **Products → Add product:** create the belt from section 5 and leave it as a **Draft**. Leave **Theme template** on Default for now: Shopify only lists templates from the *live* theme, so `belt-studio` appears there only after this copy is published. Until then, the copy shows the studio through `?view=belt-studio`, which the theme editor and the Edit design link both use.
 3. On the uploaded theme, click **Customize**, choose **Products → belt-studio** in the top dropdown, set your draft belt as the preview product, and select the **Belt Studio** section. Fill in **Thread supplier codes** (Name|CODE, one per line; every thread you sell needs one), check sizes, ship window and policy, and turn off any spots you don't offer.
 4. Click the **eye/Preview** button and try it on your phone: build a belt, add to cart, open the cart drawer, click **Edit design**, and change it. Stop before paying, or use Shopify's test payments.
